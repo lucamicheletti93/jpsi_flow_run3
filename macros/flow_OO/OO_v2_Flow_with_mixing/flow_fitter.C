@@ -54,9 +54,9 @@ using namespace std;
 //string FlowAnalysis_Fitting::v2bkg_string[2] = {"EventMixing(beta fix)", "EventMixing(beta free)"};
 
 void flow_fitter(int flag_sig, int flag_bkg, int flag_v2, 
-    std::string FileName = "AnalysisResults_OO_merged.root",
-    double mass_min = 2.4, double mass_max = 5., 
-    double cent_min = 20., double cent_max = 60., 
+    std::string FileName = "AnalysisResults_OO_merged_highME.root",
+    double mass_min = 2.1, double mass_max = 4.9, 
+    double cent_min = 0., double cent_max = 20., 
     double chi2max_mass = 2., double chi2max_v2 = 2.,
     double fmin = 1., double fmax = 5., bool meanPt = false,
     std::string muonCut = "muonQualityCutsMUONStandalone", std::string dimuonCut = "") {
@@ -114,10 +114,10 @@ void flow_fitter(int flag_sig, int flag_bkg, int flag_v2,
     double mass_min_sys[3] = {2.2, 2.3, 2.4};
     double mass_max_sys[3] = {4.2, 4.3, 4.4};
     string sig_enum[5] = {"CB2(data)", "CB2(MC)", "NA60", "Chebychev", "EventMixing"};
-    string bkg_v2_enum[2] = {"EventMixing(beta fix)", "EventMixing(beta free)"};
+    string bkg_v2_enum[4] = {"EM (beta fix)", "EM (beta free)", "EM (beta fix = 1)", "EM (beta fix = 0.5)"};
     int sig_mass[3] = {0, 1, 2}; // CB2(MC,data) NA60
     int bkg_mass[2] = {3, 4};    // Chebychev Event-Mixing
-    int bkg_v2[2] = {0, 1};      // Event-Mixing, beta fix or free
+    int bkg_v2[4] = {0, 1, 2, 3};      // Event-Mixing, beta fix or free
     int nb_trials = int(size(sig_mass)) * int(size(bkg_mass)) *int(size(bkg_v2)) * int(size(mass_min_sys));
 
     // Create output file

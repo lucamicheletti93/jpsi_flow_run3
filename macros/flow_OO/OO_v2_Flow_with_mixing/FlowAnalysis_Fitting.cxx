@@ -18,7 +18,7 @@ string FlowAnalysis_Fitting::mode_string[2] = {"Std", "Sys"};
 string FlowAnalysis_Fitting::model_string[8] = {
     "CB2(data)",   "CB2(MC)", "NA60", "Cheby",
     "EventMixing", "VWG",     "Exp2", "PolExp"};
-string FlowAnalysis_Fitting::v2bkg_string[2] = {"EventMixing(beta fix)", "EventMixing(beta free)"};
+string FlowAnalysis_Fitting::v2bkg_string[4] = {"EM (beta fix)", "EM (beta free)", "EM (beta fix = 1)", "EM (beta fix = 0.5)"};
 
 //______________________________________________________________________________
 void FlowAnalysis_Fitting::init() {
@@ -552,25 +552,25 @@ void FlowAnalysis_Fitting::CreateModel(TF1 *&model, int flag) {
                     FlowAnalysis_Fitting::massmin,
                     FlowAnalysis_Fitting::massmax, 7);
     model->SetParameter(0, 0.0);     // a0
-    model->SetParLimits(0, -8., 8.); // a0
+    //model->SetParLimits(0, -8., 8.); // a0
     model->SetParName(0, "a0");      // a0
     model->SetParameter(1, 0.0);     // a1
-    model->SetParLimits(1, -2., 2.); // a1
+    //model->SetParLimits(1, -2., 2.); // a1
     model->SetParName(1, "a1");      // a1
     model->SetParameter(2, 0.0);     // a2
-    model->SetParLimits(2, -2., 2.); // a2
+    //model->SetParLimits(2, -2., 2.); // a2
     model->SetParName(2, "a2");      // a2
     model->SetParameter(3, 0.0);     // a3
-    model->SetParLimits(3, -2., 2.); // a3
+    //model->SetParLimits(3, -2., 2.); // a3
     model->SetParName(3, "a3");      // a3
     model->SetParameter(4, 0.0);     // a4
-    model->SetParLimits(4, -2., 2.); // a4
+    //model->SetParLimits(4, -2., 2.); // a4
     model->SetParName(4, "a4");      // a4
     model->SetParameter(5, 0.0);     // a5
-    model->SetParLimits(5, -2., 2.); // a5
+    //model->SetParLimits(5, -2., 2.); // a5
     model->SetParName(5, "a5");      // a5
     model->SetParameter(6, 0.0);     // a6
-    model->SetParLimits(6, -2., 2.); // a6
+    //model->SetParLimits(6, -2., 2.); // a6
     model->SetParName(6, "a6");      // a6
   }
 }
@@ -607,13 +607,17 @@ void FlowAnalysis_Fitting::InitFullModel(TF1 *&model) {
     model->SetParameter(4, 0.08);         // sigma
     model->SetParLimits(4, 0.06, 0.1);    // sigma
     model->SetParName(4, "#sigma");       // sigma
-    model->FixParameter(5, 0.883);        // alphaL
+    //model->FixParameter(5, 0.883);        // alphaL
+    model->FixParameter(5, 0.97);         // alphaL (https://alice-notes.web.cern.ch/system/files/notes/analysis/1743/2026-11-06-Jpsi_RAA_in_OO_collisions_at_5_36_TeV_version6.pdf)
     model->SetParName(5, "#alpha_{L}");   // alphaL
-    model->FixParameter(6, 9.940);        // nL
+    //model->FixParameter(6, 9.940);        // nL
+    model->FixParameter(6, 6.11);         // nL (https://alice-notes.web.cern.ch/system/files/notes/analysis/1743/2026-11-06-Jpsi_RAA_in_OO_collisions_at_5_36_TeV_version6.pdf)
     model->SetParName(6, "n_{L}");        // nL
-    model->FixParameter(7, 1.832);        // alphaR
+    //model->FixParameter(7, 1.832);        // alphaR
+    model->FixParameter(7, 1.79);         // alphaR (https://alice-notes.web.cern.ch/system/files/notes/analysis/1743/2026-11-06-Jpsi_RAA_in_OO_collisions_at_5_36_TeV_version6.pdf)
     model->SetParName(7, "#alpha_{R}");   // alphaR
-    model->FixParameter(8, 15.323);       // nR
+    //model->FixParameter(8, 15.323);       // nR
+    model->FixParameter(8, 9.23);         // nR (https://alice-notes.web.cern.ch/system/files/notes/analysis/1743/2026-11-06-Jpsi_RAA_in_OO_collisions_at_5_36_TeV_version6.pdf)
     model->SetParName(8, "n_{R}");        // nR
   }
   if (FlowAnalysis_Fitting::mflag_sig == CB2MC) {
@@ -623,16 +627,20 @@ void FlowAnalysis_Fitting::InitFullModel(TF1 *&model) {
     model->SetParameter(4, 0.08);         // sigma
     model->SetParLimits(4, 0.06, 0.1);    // sigma
     model->SetParName(4, "#sigma");       // sigma
-    model->FixParameter(5, 0.993);        // alphaL
+    //model->FixParameter(5, 0.993);        // alphaL
+    model->FixParameter(5, 1.07);         // alphaL  (https://alice-notes.web.cern.ch/system/files/notes/analysis/1743/2026-11-06-Jpsi_RAA_in_OO_collisions_at_5_36_TeV_version6.pdf)
     // model->SetParameter(2, 1.078);      // alphaL
     model->SetParName(5, "#alpha_{L}"); // alphaL
-    model->FixParameter(6, 2.9075);     // nL
+    //model->FixParameter(6, 2.9075);     // nL
+    model->FixParameter(6, 2.30);     // nL  (https://alice-notes.web.cern.ch/system/files/notes/analysis/1743/2026-11-06-Jpsi_RAA_in_OO_collisions_at_5_36_TeV_version6.pdf)
     // model->SetParameter(3, 2.402); // nL
     model->SetParName(6, "n_{L}"); // nL
-    model->FixParameter(7, 2.182); // alphaR
+    //model->FixParameter(7, 2.182); // alphaR
+    model->FixParameter(7, 2.28); // alphaR (https://alice-notes.web.cern.ch/system/files/notes/analysis/1743/2026-11-06-Jpsi_RAA_in_OO_collisions_at_5_36_TeV_version6.pdf)
     // model->SetParameter(4, 2.283);      // alphaR
     model->SetParName(7, "#alpha_{R}"); // alphaR
-    model->FixParameter(8, 3.122);      // nR
+    //model->FixParameter(8, 3.122);      // nR
+    model->FixParameter(8, 6.15);      // nR (https://alice-notes.web.cern.ch/system/files/notes/analysis/1743/2026-11-06-Jpsi_RAA_in_OO_collisions_at_5_36_TeV_version6.pdf)
     // model->SetParameter(5, 5.268); // nR
     model->SetParName(8, "n_{R}"); // nR
   }
@@ -2342,23 +2350,42 @@ FlowAnalysis_Fitting::runFittingEM(TH1D *hs_mse_input, TH1D *hs_mme_input, TH1D 
     double val_bkg = hs_v2bkg->GetBinContent(idx);
     double val_v2me = hs_v2me->GetBinContent(idx);
 
-    if (FlowAnalysis_Fitting::v2bkg_string[FlowAnalysis_Fitting::mflag_bkg_v2] == "EventMixing(beta free)") {
+    /*if (FlowAnalysis_Fitting::v2bkg_string[FlowAnalysis_Fitting::mflag_bkg_v2] == "EM (beta free)") {
       val_fct = (par[0] * val_alpha + (1. - val_alpha) * (val_bkg + par[1] * (val_v2me - val_bkg)));
     } else {
       val_fct = (par[0] * val_alpha + (1. - val_alpha) * val_bkg);
+    }*/
+    if (FlowAnalysis_Fitting::v2bkg_string[FlowAnalysis_Fitting::mflag_bkg_v2] == "EM (beta fix)") {
+      val_fct = (par[0] * val_alpha + (1. - val_alpha) * val_bkg);
+    } else {
+      val_fct = (par[0] * val_alpha + (1. - val_alpha) * (val_bkg + par[1] * (val_v2me - val_bkg)));
     }
     return val_fct;
   };
 
   // Setup for model
   TF1 *model_v2 = new TF1();
-  if (FlowAnalysis_Fitting::v2bkg_string[FlowAnalysis_Fitting::mflag_bkg_v2] == "EventMixing(beta free)") {
+  if (FlowAnalysis_Fitting::v2bkg_string[FlowAnalysis_Fitting::mflag_bkg_v2] == "EM (beta free)") {
     model_v2 = new TF1("model_v2", fct_v2, FlowAnalysis_Fitting::massmin, FlowAnalysis_Fitting::massmax, 2);
     model_v2->SetParameter(0, 0.01);
     model_v2->SetParLimits(0, -0.1, 0.5);
     model_v2->SetParName(0, "v^{J/#psi}_{2}");
     model_v2->SetParameter(1, 0.01);
-    model_v2->SetParLimits(1, 0., 2.);
+    model_v2->SetParLimits(1, 0., 1.);
+    model_v2->SetParName(1, "#beta");
+  } else if (FlowAnalysis_Fitting::v2bkg_string[FlowAnalysis_Fitting::mflag_bkg_v2] == "EM (beta fix = 0.5)") {
+    model_v2 = new TF1("model_v2", fct_v2, FlowAnalysis_Fitting::massmin, FlowAnalysis_Fitting::massmax, 2);
+    model_v2->SetParameter(0, 0.01);
+    model_v2->SetParLimits(0, -0.1, 0.5);
+    model_v2->SetParName(0, "v^{J/#psi}_{2}");
+    model_v2->FixParameter(1, 0.5);
+    model_v2->SetParName(1, "#beta");
+  } else if (FlowAnalysis_Fitting::v2bkg_string[FlowAnalysis_Fitting::mflag_bkg_v2] == "EM (beta fix = 1)") {
+    model_v2 = new TF1("model_v2", fct_v2, FlowAnalysis_Fitting::massmin, FlowAnalysis_Fitting::massmax, 2);
+    model_v2->SetParameter(0, 0.01);
+    model_v2->SetParLimits(0, -0.1, 0.5);
+    model_v2->SetParName(0, "v^{J/#psi}_{2}");
+    model_v2->FixParameter(1, 1);
     model_v2->SetParName(1, "#beta");
   } else {
     model_v2 = new TF1("model_v2", fct_v2, FlowAnalysis_Fitting::massmin, FlowAnalysis_Fitting::massmax, 1);
@@ -2372,7 +2399,7 @@ FlowAnalysis_Fitting::runFittingEM(TH1D *hs_mse_input, TH1D *hs_mme_input, TH1D 
 
   // Do fitting
   double chi2ndf_v2;
-  if (FlowAnalysis_Fitting::v2bkg_string[FlowAnalysis_Fitting::mflag_bkg_v2] == "EventMixing(beta free)") {
+  if (FlowAnalysis_Fitting::v2bkg_string[FlowAnalysis_Fitting::mflag_bkg_v2] == "EM (beta free)") {
     cout << "First fit to determine beta value..." << endl;
     auto result_v2 = hs_v2se->Fit("model_v2", "S Q B 0");
     int fitStatus_v2 = result_v2;
@@ -2500,7 +2527,7 @@ FlowAnalysis_Fitting::runFittingEM(TH1D *hs_mse_input, TH1D *hs_mme_input, TH1D 
   TLatex *text_info_v2 = new TLatex();
   text_info_v2->SetTextSize(0.05);
   text_info_v2->SetTextFont(42);
-  text_info_v2->DrawLatexNDC(.15, .82, Form("%g < #it{p}_{T} < %g GeV/c    %g#minus%g%%", FlowAnalysis_Fitting::ptmin, FlowAnalysis_Fitting::ptmax, FlowAnalysis_Fitting::centmin, FlowAnalysis_Fitting::centmax));
+  text_info_v2->DrawLatexNDC(.15, .82, Form("%g < #it{p}_{T} < %g GeV/c    %g#minus%g%%, #beta = %f", FlowAnalysis_Fitting::ptmin, FlowAnalysis_Fitting::ptmax, FlowAnalysis_Fitting::centmin, FlowAnalysis_Fitting::centmax,  model_v2->GetParameter(1)));
   pad1_v2->ModifiedUpdate();
   TLegend *legend_v2 = new TLegend(0.15, 0.60, 0.35, 0.77);
   legend_v2->SetBorderSize(0);

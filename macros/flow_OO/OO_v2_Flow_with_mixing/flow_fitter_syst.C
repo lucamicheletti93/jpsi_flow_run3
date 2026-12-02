@@ -46,7 +46,7 @@ namespace fs = std::filesystem;
 #include "FlowAnalysis_Fitting.h"
 #include "FlowAnalysis_Helper.h"
 
-double* event_mixing_fit(int, int, int, int, double, double, TFile *, TProfile3D *, TProfile3D *, TProfile3D *, TProfile3D *, TProfile3D *, TProfile3D *);
+double* event_mixing_fit(int, int, int, int, double, double, TFile *, TProfile3D *, TProfile3D *, TProfile3D *, TProfile3D *, TProfile3D *, TProfile3D *, int);
 
 void load_Library()
 {
@@ -58,12 +58,24 @@ void load_Library()
 }
 
 
+int nPtBins = 4;
 vector<double> Bin_pt_mass_bins[] = {{0, 2}, {2, 4}, {4, 6}, {6, 8}};
 double ptBins[] = {0, 2, 4, 6, 8};
 
+/*int nPtBins = 3;
+vector<double> Bin_pt_mass_bins[] = {{2, 3}, {3, 4}, {4, 5}};
+double ptBins[] = {2, 3 ,4, 5};*/
+
+/*vector<double> Bin_pt_mass_bins[] = {{0, 1}, {1, 2}, {2, 4}, {4, 6}, {6, 8}};
+double ptBins[] = {0, 1, 2, 4, 6, 8};*/
+
+//vector<double> Bin_pt_mass_bins[] = {{0, 5}, {5, 8}};
+//double ptBins[] = {0, 5, 8};
+
 vector<double> Bin_PoolEM = {0.,  5.,  10., 20., 30., 40., 50., 60., 70., 80., 90.};
-double cent_min = 20.;
-double cent_max = 60.;
+//vector<double> Bin_PoolEM = {0., 10., 20., 30., 40., 50., 60., 70., 80., 90.};
+double cent_min = 0.;
+double cent_max = 20.;
 double chi2max_mass = 2.;
 double chi2max_v2 = 2.;
 bool meanPt = false;
@@ -74,20 +86,26 @@ bool v2_sys = true;
 
 // Define the pool for systematics:
 // combinations
-double mass_min_sys[] = {2.2, 2.3, 2.4};
-double mass_max_sys[] = {4.2, 4.3, 4.4};
-string sig_enum[] = {"CB2(data)", "CB2(MC)", "NA60", "Chebychev","EventMixing"};
-string bkg_v2_enum[] = {"EventMixing(beta fix)", "EventMixing(beta free)"};
-int sig_mass[] = {0,1,2};  // CB2(data,MC),NA60
-int bkg_mass[] = {3,4};    // Chebychev, Event-Mixing
-int bkg_v2[] = {0,1};      // Event-Mixing, beta fix or free
+double mass_min_sys[] = {2.1, 2.2, 2.3};
+double mass_max_sys[] = {4.9, 4.8, 4.7};
+//string sig_enum[] = {"CB2(data)", "CB2(MC)", "NA60", "Chebychev", "EventMixing"};
+string sig_enum[] = {"CB2(data)", "CB2(MC)", "Chebychev", "EventMixing"};
+string bkg_v2_enum[] = {"EM (beta fix)", "EM (beta free)", "EM (beta fix = 1)", "EM (beta fix = 0.5)"};
+//int sig_mass[] = {0,1,2};  // CB2(data,MC),NA60
+int sig_mass[] = {0, 1};  // CB2(data,MC),NA60
+int bkg_mass[] = {3, 4};    // Chebychev, Event-Mixing
+int bkg_v2[] = {0, 1, 2, 3};      // Event-Mixing, beta fix or free
 int nb_trials = int(size(sig_mass)) * int(size(bkg_mass)) * int(size(bkg_v2)) * int(size(mass_min_sys));
 
 int iSigFunc, iBkgFunc, iRange, iBkgV2Func, iPt;
-int nPtBins = 4;
 int nTrials = 0;
+int rebin = 2;
 
-string dirPath = "/Users/lucamicheletti/GITHUB/jpsi_flow_run3/macros/flow_OO/OO_v2_Flow_with_mixing/systematics";
+std::string FileName = "AnalysisResults_OO_merged_highME_pt_cut.root"; // AnalysisResults_OO_merged.root, AnalysisResults_OO_merged_highME.root, AnalysisResults_OO_merged_highME_pt_cut.root, AnalysisResults_OO_merged_pt_cut.root, AnalysisResults_OO_merged_pt_cut_time.root
+std::string assocType = "std"; // std, time
+std::string muonCut = "muonLowPt210SigmaPDCA"; // muonQualityCutsMUONStandalone, muonLowPt210SigmaPDCA
+std::string dimuonCut = "";
+string dirPath = Form("/Users/lucamicheletti/GITHUB/jpsi_flow_run3/macros/flow_OO/OO_v2_Flow_with_mixing/systematics/%s_assoc/%s/centrality_%1.0f_%1.0f/rebin_%d", assocType.c_str(), muonCut.c_str(), cent_min, cent_max, rebin);
 
 void SetLegend(TLegend *);
 using namespace std;
@@ -95,6 +113,18 @@ using namespace std;
 
 void flow_fitter_syst() {
   load_Library();
+
+  bool proceed = false;
+  cout << "------------------------------" << endl;
+  cout << "Processing... " << endl;
+  cout << "Input file:   " << FileName.c_str() << endl;
+  cout << "Assoc. type:  " << assocType.c_str() << endl;
+  cout << "Muon cuts:    " << muonCut.c_str() << endl;
+  cout << "Rebin:        " << rebin << endl;
+  cout << "Output file:  " << dirPath.c_str() << endl;
+  cout << "Continue? [0/1]";
+  cin >> proceed;
+  if (!proceed) return;
 
   // Histograms for plotting the results
   TH1D *histStatJpsiV2 = new TH1D("histStatJpsiV2", "", 10, ptBins);
@@ -111,10 +141,10 @@ void flow_fitter_syst() {
   histSystJpsiV2->SetLineColor(kRed+1);
   histSystJpsiV2->SetFillStyle(0);
 
-  std::string FileName = "AnalysisResults_OO_merged.root";
+  /*std::string FileName = "AnalysisResults_OO_merged.root";
   std::string inputFlag = "goodmedium";
   std::string muonCut = "muonQualityCutsMUONStandalone";
-  std::string dimuonCut = "";
+  std::string dimuonCut = "";*/
 
   // Init Helper class
   FlowAnalysis_Helper *helper = new FlowAnalysis_Helper();
@@ -146,7 +176,7 @@ void flow_fitter_syst() {
     double minPtBin = current_bin.front();
     double maxPtBin = current_bin.back();
 
-    TFile *fOut = new TFile(Form("systematics/fitResults_Pt_%0.1f_%0.1f.root", minPtBin, maxPtBin), "RECREATE");
+    TFile *fOut = new TFile(Form("%s/fitResults_Pt_%0.1f_%0.1f.root", dirPath.c_str(), minPtBin, maxPtBin), "RECREATE");
     nTrials = 0;
 
     for (iSigFunc = 0;iSigFunc < int(size(sig_mass));iSigFunc++) { // loop on mass signal funcs
@@ -154,12 +184,12 @@ void flow_fitter_syst() {
         for (iRange = 0;iRange < int(size(mass_min_sys));iRange++) {   //Mass Range
           for (iBkgV2Func = 0;iBkgV2Func < int(size(bkg_v2));iBkgV2Func++) { // loop on v2 background types
             double *results; 
-            results = event_mixing_fit(iPt,sig_mass[iSigFunc],bkg_mass[iBkgFunc], bkg_v2[iBkgV2Func],mass_min_sys[iRange], mass_max_sys[iRange],fOut, tp_V2SEPM, tp_V2SEPP, tp_V2SEMM, tp_V2MEPM, tp_V2MEPP, tp_V2MEMM);
+            results = event_mixing_fit(iPt,sig_mass[iSigFunc],bkg_mass[iBkgFunc], bkg_v2[iBkgV2Func],mass_min_sys[iRange], mass_max_sys[iRange],fOut, tp_V2SEPM, tp_V2SEPP, tp_V2SEMM, tp_V2MEPM, tp_V2MEPP, tp_V2MEMM, rebin);
             //v2 from the fit 
             jpsiV2s.push_back(results[0]);
             errJpsiV2s.push_back(results[1]);
             chi2Ndfs.push_back(results[2]);
-            trialSetNames.push_back(Form("%s + %s, %2.1f - %2.1f, %s[v2 bkg]", sig_enum[sig_mass[iSigFunc]].c_str(), sig_enum[bkg_mass[iBkgFunc]].c_str(), mass_min_sys[iRange], mass_max_sys[iRange], bkg_v2_enum[iBkgV2Func].c_str()));
+            trialSetNames.push_back(Form("%s + %s, %2.1f - %2.1f, %s[v2 bkg]", sig_enum[sig_mass[iSigFunc]].c_str(), sig_enum[bkg_mass[iBkgFunc]-1].c_str(), mass_min_sys[iRange], mass_max_sys[iRange], bkg_v2_enum[iBkgV2Func].c_str()));
             // Update the number of trials
             nTrials++;
           } // loop on v2 background types
@@ -208,7 +238,7 @@ void flow_fitter_syst() {
     histSystJpsiV2->SetBinContent(iPt+1, meanJpsiV2);
     histSystJpsiV2->SetBinError(iPt+1, meanSystErrJpsiV2);
 
-    double meanStatErrJpsiV2Perc = (meanStatErrJpsiV2 / meanJpsiV2) * 100;
+    /*double meanStatErrJpsiV2Perc = (meanStatErrJpsiV2 / meanJpsiV2) * 100;
     double meanSystErrJpsiV2Perc = (meanSystErrJpsiV2 / meanJpsiV2) * 100;
 
     TLine *lineMean = new TLine(0, meanJpsiV2, nTrials, meanJpsiV2);
@@ -236,7 +266,7 @@ void flow_fitter_syst() {
     lineStatLw->SetLineColor(kGray+1);
     lineStatLw->SetLineWidth(2);
 
-    TCanvas *canvasSyst = new TCanvas("canvasSyst", "", 800, 900);
+    TCanvas *canvasSyst = new TCanvas("canvasSyst", "", 1000, 900);
     canvasSyst->SetTopMargin(0.05);
     canvasSyst->SetBottomMargin(0.6);
     histSyst->SetStats(0);
@@ -266,7 +296,7 @@ void flow_fitter_syst() {
     TText *text1 = display1->AddText(Form(" v_{2}^{J/#psi} [%1.0f < #it{p}_{T} < %1.0f GeV/#it{c}] = %5.4f #pm %5.4f #pm %5.4f", minPtBin, maxPtBin, meanJpsiV2, meanStatErrJpsiV2, meanSystErrJpsiV2));
     display1->Draw("same");
 
-    canvasSyst->Write();
+    canvasSyst->Write();*/
     histChi2Ndf->Write();
     histSyst ->Write();
     canvasSyst->SaveAs(Form("%s/systematic_plot_Pt_%1.0f_%1.0f.pdf", dirPath.c_str(), minPtBin, maxPtBin));
@@ -274,15 +304,28 @@ void flow_fitter_syst() {
     fOut->Close();
   } //Loop on Pt-binbs
 
-  TCanvas *canvasJpsiV2 = new TCanvas("canvasJpsiV2", "", 800, 600);
+  /*TCanvas *canvasJpsiV2 = new TCanvas("canvasJpsiV2", "", 800, 600);
   histStatJpsiV2->Draw("EP");
-  histSystJpsiV2->Draw("E2P SAME");
+  histSystJpsiV2->Draw("E2P SAME");*/
 
   cout << "-------------------------" << endl;
   cout << "x_min x_max val stat syst" << endl;
   for (int iPt = 0;iPt < nPtBins;iPt++) {
     Printf("%d %6.5f %6.5f %6.5f ", iPt, histStatJpsiV2->GetBinContent(iPt+1), histStatJpsiV2->GetBinError(iPt+1), histSystJpsiV2->GetBinError(iPt+1));
   }
+
+  cout << "-------------------------" << endl;
+  cout << "double v2JpsiOOFwdCentr020ValsEm[] = {";
+  for (int iPt = 0;iPt < nPtBins;iPt++) {cout << histStatJpsiV2->GetBinContent(iPt+1) << (iPt == nPtBins-1 ? "};" : ", ");} 
+  cout << endl;
+
+  cout << "double v2JpsiOOFwdCentr020StatsEm[] = {";
+  for (int iPt = 0;iPt < nPtBins;iPt++) {cout << histStatJpsiV2->GetBinError(iPt+1) << (iPt == nPtBins-1 ? "};" : ", ");} 
+  cout << endl;
+
+  cout << "double v2JpsiOOFwdCentr020SystsEm[] = {";
+  for (int iPt = 0;iPt < nPtBins;iPt++) {cout << histSystJpsiV2->GetBinError(iPt+1) << (iPt == nPtBins-1 ? "};" : ", ");} 
+  cout << endl;
 
   delete tp_V2SEPM;
   delete tp_V2SEPP;
@@ -293,13 +336,8 @@ void flow_fitter_syst() {
   delete helper;
 }
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-double* event_mixing_fit(int flag_binning, int flag_sig, int flag_bkg, int flag_v2, double mass_min, double mass_max, TFile *fOut, TProfile3D *tp_V2SEPM, TProfile3D *tp_V2SEPP, TProfile3D *tp_V2SEMM, TProfile3D *tp_V2MEPM, TProfile3D *tp_V2MEPP, TProfile3D *tp_V2MEMM) {
-  int rebin = 2;
+double* event_mixing_fit(int flag_binning, int flag_sig, int flag_bkg, int flag_v2, double mass_min, double mass_max, TFile *fOut, TProfile3D *tp_V2SEPM, TProfile3D *tp_V2SEPP, TProfile3D *tp_V2SEMM, TProfile3D *tp_V2MEPM, TProfile3D *tp_V2MEPP, TProfile3D *tp_V2MEMM, int rebin) {
   double* results = new double[3];
-  std::string FileName = "AnalysisResults_OO_merged.root";
-  std::string inputFlag = "goodmedium";
-  std::string muonCut = "muonQualityCutsMUONStandalone";
-  std::string dimuonCut = "";
   // Init Helper class
   FlowAnalysis_Helper *helper = new FlowAnalysis_Helper();
 
