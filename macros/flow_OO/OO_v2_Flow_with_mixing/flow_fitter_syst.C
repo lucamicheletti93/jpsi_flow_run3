@@ -101,9 +101,9 @@ int iSigFunc, iBkgFunc, iRange, iBkgV2Func, iPt;
 int nTrials = 0;
 int rebin = 2;
 
-std::string FileName = "AnalysisResults_OO_merged_highME_pt_cut.root"; // AnalysisResults_OO_merged.root, AnalysisResults_OO_merged_highME.root, AnalysisResults_OO_merged_highME_pt_cut.root, AnalysisResults_OO_merged_pt_cut.root, AnalysisResults_OO_merged_pt_cut_time.root
+std::string FileName = "AnalysisResults_OO_merged_ME50.root"; // AnalysisResults_OO_merged.root, AnalysisResults_OO_merged_highME.root, AnalysisResults_OO_merged_highME_pt_cut.root, AnalysisResults_OO_merged_pt_cut.root, AnalysisResults_OO_merged_pt_cut_time.root
 std::string assocType = "std"; // std, time
-std::string muonCut = "muonLowPt210SigmaPDCA"; // muonQualityCutsMUONStandalone, muonLowPt210SigmaPDCA
+std::string muonCut = "muonQualityCutsMUONStandalone"; // muonQualityCutsMUONStandalone, muonLowPt210SigmaPDCA
 std::string dimuonCut = "";
 string dirPath = Form("/Users/lucamicheletti/GITHUB/jpsi_flow_run3/macros/flow_OO/OO_v2_Flow_with_mixing/systematics/%s_assoc/%s/centrality_%1.0f_%1.0f/rebin_%d", assocType.c_str(), muonCut.c_str(), cent_min, cent_max, rebin);
 
@@ -299,7 +299,7 @@ void flow_fitter_syst() {
     canvasSyst->Write();*/
     histChi2Ndf->Write();
     histSyst ->Write();
-    canvasSyst->SaveAs(Form("%s/systematic_plot_Pt_%1.0f_%1.0f.pdf", dirPath.c_str(), minPtBin, maxPtBin));
+    //canvasSyst->SaveAs(Form("%s/systematic_plot_Pt_%1.0f_%1.0f.pdf", dirPath.c_str(), minPtBin, maxPtBin));
 
     fOut->Close();
   } //Loop on Pt-binbs
