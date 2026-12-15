@@ -12,7 +12,7 @@ gResults DrawResults(string, string, double, double, const std::array<int, 2>&, 
 void combine_results() {
     LoadStyle();
     string assocType = "std";
-    string muonCut = "muonLowPt210SigmaPDCA"; // muonQualityCutsMUONStandalone, muonLowPt210SigmaPDCA
+    string muonCut = "muonQualityCutsMUONStandalone"; // muonQualityCutsMUONStandalone, muonLowPt210SigmaPDCA
     double minCentr = 0;
     double maxCentr = 20;
 
