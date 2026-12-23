@@ -47,6 +47,7 @@ namespace fs = std::filesystem;
 #include "FlowAnalysis_Helper.h"
 
 vector<double> Bin_pt_mass = {0, 2, 4, 6, 8};
+//vector<double> Bin_pt_mass = {0, 2};
 vector<double> Bin_PoolEM = {0., 5., 10., 20., 30., 40., 50., 60., 70., 80., 90.};
 
 using namespace std;
@@ -54,13 +55,15 @@ using namespace std;
 //string FlowAnalysis_Fitting::v2bkg_string[2] = {"EventMixing(beta fix)", "EventMixing(beta free)"};
 
 void flow_fitter(int flag_sig, int flag_bkg, int flag_v2, 
-    std::string FileName = "AnalysisResults_OO_merged_highME.root",
+    std::string FileName = "AnalysisResults_variant2ME_mixingDepth50.root",
     double mass_min = 2.1, double mass_max = 4.9, 
     double cent_min = 0., double cent_max = 20., 
     double chi2max_mass = 2., double chi2max_v2 = 2.,
     double fmin = 1., double fmax = 5., bool meanPt = false,
     std::string muonCut = "muonQualityCutsMUONStandalone", std::string dimuonCut = "") {
     // other cuts: muonLowPt210SigmaPDCA, muonQualityCutsMUONStandalone
+
+    FileName = Form("/Users/lucamicheletti/cernbox/JPSI/Jpsi_flow/LHC25ae/event_mixing/%s/std_assoc/AnalysisResults_variant2ME_mixingDepth50.root", muonCut.c_str());
     
     //gSystem->CompileMacro("FlowAnalysis_Fitting.cxx");
     gSystem->Load("FlowAnalysis_Fitting_cxx.so"); // Linux
@@ -121,7 +124,7 @@ void flow_fitter(int flag_sig, int flag_bkg, int flag_v2,
     int nb_trials = int(size(sig_mass)) * int(size(bkg_mass)) *int(size(bkg_v2)) * int(size(mass_min_sys));
 
     // Create output file
-    TFile *fOut = new TFile("outout_test.root", "RECREATE");
+    TFile *fOut = new TFile(Form("figures/centrality_%1.0f_%1.0f/fit_results.root", cent_min, cent_max), "RECREATE");
 
     ///////////////////////////////////////////////////
     ///                                             ///

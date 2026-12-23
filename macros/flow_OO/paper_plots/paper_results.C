@@ -75,12 +75,14 @@ void paper_results() {
 
     TGraphErrors *graTAMUaHydroFwdCentr020Total = new TGraphErrors(*graTAMUaHydroFwdCentr020s[3]);
     graTAMUaHydroFwdCentr020Total->SetFillColorAlpha(kGreen+2,0.7);
+    graTAMUaHydroFwdCentr020Total->SetLineColorAlpha(kGreen+2,0.7);
 
     string fInNameTAMUMUSICFwdCentr020 = "/Users/lucamicheletti/GITHUB/dq_run3_analyses/charmonia_production_pO_OO_NeNe/theory/TAMU/v2_MUSIC_fwd_0_20.dat";
     std::vector<TGraphErrors*> graTAMUMUSICFwdCentr020s = DoGraphFromTAMU(fInNameTAMUMUSICFwdCentr020);
 
     TGraphErrors *graTAMUMUSICFwdCentr020Total = new TGraphErrors(*graTAMUMUSICFwdCentr020s[3]);
     graTAMUMUSICFwdCentr020Total->SetFillColorAlpha(kOrange+7,0.7);
+    graTAMUMUSICFwdCentr020Total->SetLineColorAlpha(kOrange+7,0.7);
 
     // ***************************************************************************************** //
     // LF results
@@ -136,20 +138,20 @@ void paper_results() {
     double v2JpsiPbPbFwdCentr010Systs[] = {0.00794097, 0.00727943, 0.00279877, 0.0022176, 0.00722703, 0.00257224, 0.00135059, 0.0050472, 0.00415074, 0.00587882, 0.00474813, 0.00980131, 0.00566724};
 
     TGraphErrors *graStatV2JpsiPbPbFwdCentr010 = new TGraphErrors(nPtBinsPbPb, ptJpsiFwdCentrBinsPbPb, v2JpsiPbPbFwdCentr010Vals, ptJpsiFwdWidthBinsPbPb, v2JpsiPbPbFwdCentr010Stats);
-    SetGraph(graStatV2JpsiPbPbFwdCentr010, kGray+1, 1.5, 20, 1, false);
+    SetGraph(graStatV2JpsiPbPbFwdCentr010, kGray+2, 1.5, 21, 1, false);
     
     TGraphErrors *graSystV2JpsiPbPbFwdCentr010 = new TGraphErrors(nPtBinsPbPb, ptJpsiFwdCentrBinsPbPb, v2JpsiPbPbFwdCentr010Vals, ptJpsiFwdSystBinsPbPb, v2JpsiPbPbFwdCentr010Systs);
-    SetGraph(graSystV2JpsiPbPbFwdCentr010, kGray+1, 1.5, 20, 1, true);
+    SetGraph(graSystV2JpsiPbPbFwdCentr010, kGray+2, 1.5, 21, 1, true);
 
     double v2JpsiPbPbFwdCentr3050Vals[] = {-0.00751166, 0.0324682, 0.0483128, 0.0623836, 0.0790007, 0.0750308, 0.0821814, 0.0844028, 0.110533, 0.0894459, 0.0864354, 0.0662619, 0.105772};
     double v2JpsiPbPbFwdCentr3050Stats[] = {0.0138548, 0.0119431, 0.00818823, 0.010507, 0.00958244, 0.00985444, 0.00793826, 0.00942195, 0.0112991, 0.011538, 0.019468, 0.0290814, 0.0375577};
     double v2JpsiPbPbFwdCentr3050Systs[] = {0.00456438, 0.00532624, 0.00657618, 0.00767329, 0.00376474, 0.00244701, 0.00190689, 0.00266505, 0.00643058, 0.00989524, 0.00819967, 0.0119924, 0.012523};
 
     TGraphErrors *graStatV2JpsiPbPbFwdCentr3050 = new TGraphErrors(nPtBinsPbPb, ptJpsiFwdCentrBinsPbPb, v2JpsiPbPbFwdCentr3050Vals, ptJpsiFwdWidthBinsPbPb, v2JpsiPbPbFwdCentr3050Stats);
-    SetGraph(graStatV2JpsiPbPbFwdCentr3050, kGray+1, 1.5, 20, 1, false);
+    SetGraph(graStatV2JpsiPbPbFwdCentr3050, kGray+1, 3, 33, 1, false);
     
     TGraphErrors *graSystV2JpsiPbPbFwdCentr3050 = new TGraphErrors(nPtBinsPbPb, ptJpsiFwdCentrBinsPbPb, v2JpsiPbPbFwdCentr3050Vals, ptJpsiFwdSystBinsPbPb, v2JpsiPbPbFwdCentr3050Systs);
-    SetGraph(graSystV2JpsiPbPbFwdCentr3050, kGray+1, 1.5, 20, 1, true);
+    SetGraph(graSystV2JpsiPbPbFwdCentr3050, kGray+1, 3, 33, 1, true);
 
     // p-Pb & Pb-p collisions
     const int nPtBinspPb = 5;
@@ -244,9 +246,15 @@ void paper_results() {
     //double v2JpsiOOFwdCentr020Stats[] = {0.0165277, 0.0179917, 0.0294361, 0.046473};
     //double v2JpsiOOFwdCentr020Systs[] = {0.00075515, 0.00229006, 0.00383269, 0.00481231};
 
-    double v2JpsiOOFwdCentr020Vals[] = {0.0106609, 0.0499745, 0.0691668, 0.0919729};
-    double v2JpsiOOFwdCentr020Stats[] = {0.016625, 0.0180148, 0.0292094, 0.0503962};
-    double v2JpsiOOFwdCentr020Systs[] = {0.00103371, 0.00229221, 0.00406239, 0.00508853};
+    // Variant2
+    double v2JpsiOOFwdCentr020Vals[] = {0.00640904, 0.0377834, 0.0705272, 0.100391};
+    double v2JpsiOOFwdCentr020Stats[] = {0.0163163, 0.0176807, 0.0289054, 0.0461183};
+    double v2JpsiOOFwdCentr020Systs[] = {0.000964062, 0.00225209, 0.00360585, 0.00553521};
+
+    double systMixing = 0.01;
+    for (int iPt = 0;iPt < nPtBins;iPt++) {
+        v2JpsiOOFwdCentr020Systs[iPt] = TMath::Sqrt(v2JpsiOOFwdCentr020Systs[iPt]*v2JpsiOOFwdCentr020Systs[iPt] + systMixing*systMixing);
+    }
 
     TGraphErrors *graStatV2JpsiOOFwdCentr020 = new TGraphErrors(nPtBins, ptJpsiOOFwdCentr020, v2JpsiOOFwdCentr020Vals, ptJpsiFwdWidth, v2JpsiOOFwdCentr020Stats);
     SetGraph(graStatV2JpsiOOFwdCentr020, kRed+1, 1.5, 20, 1, false);
@@ -290,22 +298,149 @@ void paper_results() {
     TH2D *histGridV2JpsiAllSystems = new TH2D("histGridV2JpsiAllSystems", ";#it{p}_{T} (GeV/#it{c});#it{#nu}_{2}^{J/#psi}{SP}", 100, 0, 8, 100, -0.05, 0.30);
     TH2D *histGridV2JpsiAllSpecies = new TH2D("histGridV2JpsiAllSpecies", ";#it{p}_{T} (GeV/#it{c});#it{#nu}_{2}", 100, 0, 8, 100, -0.03, 0.37);
     TH2D *histGridV2JpsiOOvsPbPb = new TH2D("histGridV2JpsiOOvsPbPb", ";#it{p}_{T} (GeV/#it{c});#it{#nu}_{2}^{SP} {|#Delta#it{#eta}| > 1.7}", 100, 0, 8, 100, -0.05, 0.20);
-    TH2D *histGridV2JpsiFwdOOVsTheor = new TH2D("histGridV2JpsiFwdOOVsTheor", ";#it{p}_{T} (GeV/#it{c});#it{#nu}_{2}^{J/#psi}{SP}", 100, 0, 8, 100, -0.05, 0.30);
+    TH2D *histGridV2JpsiFwdOOVsTheor = new TH2D("histGridV2JpsiFwdOOVsTheor", ";#it{p}_{T} (GeV/#it{c});#it{#nu}_{2}^{J/#psi}", 100, -0.2, 8.2, 100, -0.05, 0.30);
+    TH2D *histGridV2JpsiFwdOOVsTheorVsPbPb = new TH2D("histGridV2JpsiFwdOOVsTheorVsPbPb", ";#it{p}_{T} (GeV/#it{c});#it{#nu}_{2}^{J/#psi}", 100, -0.2, 8.2, 100, -0.05, 0.20);
     TH2D *histGridV2JpsiMidOOVsTheor = new TH2D("histGridV2JpsiMidOOVsTheor", ";#it{p}_{T} (GeV/#it{c});#it{#nu}_{2}^{J/#psi}{SP}", 100, 0, 8, 100, -0.30, 0.30);
     TH2D *histGridV2JpsiFwdVsMid = new TH2D("histGridV2JpsiFwdVsMid", ";#it{p}_{T} (GeV/#it{c});#it{#nu}_{2}^{J/#psi}{SP}", 100, 0, 8, 100, -0.30, 0.30);
 
 
     // Legends from theory
-    TLegend *legendV2JpsiOOVsTAMU = new TLegend(0.20,0.55,0.40,0.73);
-    SetLegend(legendV2JpsiOOVsTAMU);
-    legendV2JpsiOOVsTAMU->AddEntry(graTAMUMUSICFwdCentr020s[3],"Total","L");
-    legendV2JpsiOOVsTAMU->AddEntry(graTAMUMUSICFwdCentr020s[0],"Primordial","L");
-    legendV2JpsiOOVsTAMU->AddEntry(graTAMUMUSICFwdCentr020s[1],"Regeneration","L");
-    legendV2JpsiOOVsTAMU->AddEntry(graTAMUMUSICFwdCentr020s[2],"B-feeddown","L");
-    legendV2JpsiOOVsTAMU->Draw();
+    TLegend *legendV2JpsiOOVsTAMUaHydro = new TLegend(0.15,0.57,0.35,0.75);
+    SetLegend(legendV2JpsiOOVsTAMUaHydro);
+    legendV2JpsiOOVsTAMUaHydro->AddEntry(graTAMUMUSICFwdCentr020s[3],"Total","L");
+    legendV2JpsiOOVsTAMUaHydro->AddEntry(graTAMUMUSICFwdCentr020s[0],"Primordial","L");
+    legendV2JpsiOOVsTAMUaHydro->AddEntry(graTAMUMUSICFwdCentr020s[1],"Regeneration","L");
+    legendV2JpsiOOVsTAMUaHydro->AddEntry(graTAMUMUSICFwdCentr020s[2],"B-feeddown","L");
+    legendV2JpsiOOVsTAMUaHydro->Draw();
 
+    TLegend *legendV2JpsiOOVsTAMUData = new TLegend(0.03,0.86,0.23,0.91);
+    SetLegend(legendV2JpsiOOVsTAMUData);
+    legendV2JpsiOOVsTAMUData->AddEntry(graSystV2JpsiOOFwdCentr020,"J/#psi #rightarrow #mu^{+}#mu^{-}, SP, |#Delta#it{#eta}| > 1.7","FP");
+
+    TLegend *legendV2JpsiOOVsTAMUMUSIC = new TLegend(0.03,0.57,0.23,0.75);
+    SetLegend(legendV2JpsiOOVsTAMUMUSIC);
+    legendV2JpsiOOVsTAMUMUSIC->AddEntry(graTAMUMUSICFwdCentr020s[3],"Total","L");
+    legendV2JpsiOOVsTAMUMUSIC->AddEntry(graTAMUMUSICFwdCentr020s[0],"Primordial","L");
+    legendV2JpsiOOVsTAMUMUSIC->AddEntry(graTAMUMUSICFwdCentr020s[1],"Regeneration","L");
+    legendV2JpsiOOVsTAMUMUSIC->AddEntry(graTAMUMUSICFwdCentr020s[2],"B-feeddown","L");
+    legendV2JpsiOOVsTAMUMUSIC->Draw();
+
+    // Data fwd vs theory TAMU+aHydro and TAMU+MUSIC
     TCanvas *canvasV2JpsiOOFwdVsTAMU = new TCanvas("canvasV2JpsiOOFwdVsTAMU", "", 1600, 600);
-    canvasV2JpsiOOFwdVsTAMU->Divide(2,1);
+    TPad* pad10 = new TPad("pad10", "aHydro", 0, 0, 0.5, 1);
+    TPad* pad20 = new TPad("pad20", "MUSIC", 0.5, 0, 1, 1);
+
+    pad10->SetTopMargin(0.05);
+    pad10->SetBottomMargin(0.15);
+    pad10->SetLeftMargin(0.12);
+    pad10->SetRightMargin(0.0);
+
+    pad20->SetTopMargin(0.05);
+    pad20->SetBottomMargin(0.15);
+    pad20->SetLeftMargin(0.0);
+    pad20->SetRightMargin(0.10);
+
+    pad10->Draw();
+    pad20->Draw();
+
+    pad10->cd();
+    histGridV2JpsiFwdOOVsTheor->Draw();
+    lineUnity->Draw("SAME");
+    graTAMUaHydroFwdCentr020s[3]->Draw("E3 SAME");
+    graTAMUaHydroFwdCentr020s[0]->Draw("L SAME");
+    graTAMUaHydroFwdCentr020s[1]->Draw("E3 SAME");
+    graTAMUaHydroFwdCentr020s[2]->Draw("L SAME");
+    graSystV2JpsiOOFwdCentr020->Draw("E2P SAME");
+    graStatV2JpsiOOFwdCentr020->Draw("P SAME");
+
+    latexTitle->DrawLatex(0.15, 0.88, "ALICE, OO, #sqrt{#it{s}_{NN}} = 5.36 TeV, 0#minus20%, 2.5 < #it{y} < 4");
+    latexTitle->DrawLatex(0.15, 0.78, "TAMU Transport + aHydro [arXiv:2609.16292]");   
+    legendV2JpsiOOVsTAMUaHydro->Draw();
+
+    pad20->cd();
+    histGridV2JpsiFwdOOVsTheor->Draw();
+    lineUnity->Draw("SAME");
+    graTAMUMUSICFwdCentr020s[3]->Draw("E3 SAME");
+    graTAMUMUSICFwdCentr020s[0]->Draw("L SAME");
+    graTAMUMUSICFwdCentr020s[1]->Draw("E3 SAME");
+    graTAMUMUSICFwdCentr020s[2]->Draw("L SAME");
+    graSystV2JpsiOOFwdCentr020->Draw("E2P SAME");
+    graStatV2JpsiOOFwdCentr020->Draw("P SAME");
+
+    legendV2JpsiOOVsTAMUData->Draw();
+    latexTitle->DrawLatex(0.03, 0.78, "TAMU Transport + MUSIC [PRC 113 (2026) 3, 034914]");    
+    legendV2JpsiOOVsTAMUMUSIC->Draw();
+
+
+
+
+    // Data fwd vs theory TAMU+aHydro, TAMU+MUSIC, THU and Pb-Pb
+    TCanvas *canvasV2JpsiOOFwdVsTheorVsPbPb = new TCanvas("canvasV2JpsiOOFwdVsTheorVsPbPb", "", 1600, 600);
+    TPad* pad11 = new TPad("pad11", "Theory", 0, 0, 0.5, 1);
+    TPad* pad21 = new TPad("pad21", "Data", 0.5, 0, 1, 1);
+
+    pad11->SetTopMargin(0.05);
+    pad11->SetBottomMargin(0.15);
+    pad11->SetLeftMargin(0.12);
+    pad11->SetRightMargin(0.0);
+
+    pad21->SetTopMargin(0.05);
+    pad21->SetBottomMargin(0.15);
+    pad21->SetLeftMargin(0.0);
+    pad21->SetRightMargin(0.10);
+
+    pad11->Draw();
+    pad21->Draw();
+
+    pad11->cd();
+    histGridV2JpsiFwdOOVsTheorVsPbPb->Draw();
+    lineUnity->Draw("SAME");
+    graTHUFwdCentr020CentrVal->Draw("L SAME");
+    graTAMUaHydroFwdCentr020Total->Draw("E3 SAME");
+    graTAMUMUSICFwdCentr020Total->Draw("E3 SAME");
+    graSystV2JpsiOOFwdCentr020->Draw("E2P SAME");
+    graStatV2JpsiOOFwdCentr020->Draw("P SAME");
+
+    latexTitle->DrawLatex(0.15, 0.88, "ALICE, #sqrt{#it{s}_{NN}} = 5.36 TeV, 2.5 < #it{y} < 4");
+    TLegend *legendV2JpsiOOVsTheorVsPbPb1 = new TLegend(0.15,0.67,0.35,0.85);
+    SetLegend(legendV2JpsiOOVsTheorVsPbPb1);
+    legendV2JpsiOOVsTheorVsPbPb1->AddEntry(graTHUFwdCentr020CentrVal,"Tsinghua Transport + MUSIC Hydro.","L");
+    legendV2JpsiOOVsTheorVsPbPb1->AddEntry(graTAMUaHydroFwdCentr020Total,"TAMU Transport + aHydro","L");
+    legendV2JpsiOOVsTheorVsPbPb1->AddEntry(graTAMUMUSICFwdCentr020Total,"TAMU Transport + MUSIC","L");
+    legendV2JpsiOOVsTheorVsPbPb1->Draw();
+
+    pad21->cd();
+    histGridV2JpsiFwdOOVsTheorVsPbPb->Draw();
+    lineUnity->Draw("SAME");
+    graSystV2JpsiPbPbFwdCentr010->Draw("E2P SAME");
+    graStatV2JpsiPbPbFwdCentr010->Draw("P SAME");
+    graSystV2JpsiPbPbFwdCentr3050->Draw("E2P SAME");
+    graStatV2JpsiPbPbFwdCentr3050->Draw("P SAME");
+    graSystV2JpsiOOFwdCentr020->Draw("E2P SAME");
+    graStatV2JpsiOOFwdCentr020->Draw("P SAME");
+
+
+    latexTitle->DrawLatex(0.03, 0.88, "J/#psi #rightarrow #mu^{+}#mu^{-}");
+    TLegend *legendV2JpsiOOVsTheorVsPbPb2 = new TLegend(0.03,0.67,0.23,0.85);
+    SetLegend(legendV2JpsiOOVsTheorVsPbPb2);
+    legendV2JpsiOOVsTheorVsPbPb2->AddEntry(graSystV2JpsiOOFwdCentr020,"OO, 0#minus20%","FP");
+    legendV2JpsiOOVsTheorVsPbPb2->AddEntry(graSystV2JpsiPbPbFwdCentr010,"Pb#minusPb, 0#minus10%","FP");
+    legendV2JpsiOOVsTheorVsPbPb2->AddEntry(graSystV2JpsiPbPbFwdCentr3050,"Pb#minusPb, 30#minus50%","FP");
+    legendV2JpsiOOVsTheorVsPbPb2->Draw();
+
+    /*TLegend *legendV2JpsiOOVsTheorCentral = new TLegend(0.20,0.55,0.40,0.73);
+    SetLegend(legendV2JpsiOOVsTheorCentral);
+    legendV2JpsiOOVsTheorCentral->AddEntry(graTHUFwdCentr020CentrVal,"Tsinghua Transport + MUSIC Hydro.","L");
+    legendV2JpsiOOVsTheorCentral->AddEntry(graTAMUaHydroFwdCentr020Total,"TAMU Transport + aHydro","L");
+    legendV2JpsiOOVsTheorCentral->AddEntry(graTAMUMUSICFwdCentr020Total,"TAMU Transport + MUSIC","L");
+    legendV2JpsiOOVsTheorCentral->AddEntry(graStatV2JpsiOOFwdCentr020,"Data, SP, |#Delta#it{#eta}| > 1.7","P");
+    legendV2JpsiOOVsTheorCentral->Draw();
+
+    latexTitle->DrawLatex(0.20, 0.88, "ALICE Preliminary");
+    latexTitle->DrawLatex(0.20, 0.82, "OO, #sqrt{#it{s}_{NN}} = 5.36 TeV");
+    latexTitle->DrawLatex(0.20, 0.76, "J/#psi #rightarrow #mu^{+}#mu^{-}, 2.5 < #it{y} < 4, 0#minus20%");*/
+
+    /*canvasV2JpsiOOFwdVsTAMU->Divide(2,1);
     canvasV2JpsiOOFwdVsTAMU->cd(1);
     histGridV2JpsiFwdOOVsTheor->Draw();
     lineUnity->Draw("SAME");
@@ -319,7 +454,7 @@ void paper_results() {
     latexTitle->DrawLatex(0.20, 0.88, "ALICE, J/#psi #rightarrow #mu^{+}#mu^{-}");
     latexTitle->DrawLatex(0.20, 0.83, "#sqrt{#it{s}_{NN}} = 5.36 TeV, 2.5 < #it{y} < 4");
     latexTitle->DrawLatex(0.20, 0.75, "TAMU Transport + aHydro");   
-    legendV2JpsiOOVsTAMU->Draw();
+    legendV2JpsiOOVsTAMUaHydro->Draw();
 
     canvasV2JpsiOOFwdVsTAMU->cd(2);
     histGridV2JpsiFwdOOVsTheor->Draw();
@@ -331,10 +466,12 @@ void paper_results() {
     graSystV2JpsiOOFwdCentr020->Draw("E2P SAME");
     graStatV2JpsiOOFwdCentr020->Draw("P SAME");
 
-    latexTitle->DrawLatex(0.20, 0.75, "TAMU Transport + MUSIC");    
+    latexTitle->DrawLatex(0.20, 0.88, "ALICE, J/#psi #rightarrow #mu^{+}#mu^{-}");
+    latexTitle->DrawLatex(0.20, 0.83, "#sqrt{#it{s}_{NN}} = 5.36 TeV, 2.5 < #it{y} < 4");
+    latexTitle->DrawLatex(0.20, 0.75, "TAMU Transport + MUSIC");*/
 
 
-    TCanvas *canvasV2JpsiOOMidVsTAMU = new TCanvas("canvasV2JpsiOOMidVsTAMU", "", 1600, 600);
+    /*TCanvas *canvasV2JpsiOOMidVsTAMU = new TCanvas("canvasV2JpsiOOMidVsTAMU", "", 1600, 600);
     canvasV2JpsiOOMidVsTAMU->Divide(2,1);
     canvasV2JpsiOOMidVsTAMU->cd(1);
     histGridV2JpsiMidOOVsTheor->Draw();
@@ -347,7 +484,7 @@ void paper_results() {
     graStatV2JpsiOOMidCentr020->Draw("P SAME");
 
     latexTitle->DrawLatex(0.20, 0.75, "TAMU Transport + MUSIC");    
-    legendV2JpsiOOVsTAMU->Draw();
+    legendV2JpsiOOVsTAMUMUSIC->Draw();
 
     canvasV2JpsiOOMidVsTAMU->cd(2);
     histGridV2JpsiMidOOVsTheor->Draw();
@@ -360,11 +497,14 @@ void paper_results() {
     graStatV2JpsiOOMidCentr020->Draw("P SAME");
 
     latexTitle->DrawLatex(0.20, 0.75, "TAMU Transport + MUSIC");    
-    legendV2JpsiOOVsTAMU->Draw();
+    legendV2JpsiOOVsTAMUMUSIC->Draw();*/
     
 
     canvasV2JpsiOOFwdVsTAMU->SaveAs("figures/v2JpsiOOFwdVsTAMU.pdf");
-    canvasV2JpsiOOMidVsTAMU->SaveAs("figures/v2JpsiOOMidVsTAMU.pdf");
+    canvasV2JpsiOOFwdVsTheorVsPbPb->SaveAs("figures/v2JpsiOOFwdVsTheorVsPbPb.pdf");
+    //canvasV2JpsiOOMidVsTAMU->SaveAs("figures/v2JpsiOOMidVsTAMU.pdf");
+
+    return;
 
     // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
     // J/psi: Oxygen-Oxygen

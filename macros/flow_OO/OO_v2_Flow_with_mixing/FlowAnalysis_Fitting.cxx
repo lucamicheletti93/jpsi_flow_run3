@@ -1010,16 +1010,16 @@ vector<double> FlowAnalysis_Fitting::runFitting(TH1D *hs_input, TH1D *hs_v2_inpu
                     FlowAnalysis_Fitting::ptmin, FlowAnalysis_Fitting::ptmax,
                     FlowAnalysis_Fitting::centmin,
                     FlowAnalysis_Fitting::centmax));
-  hs->GetXaxis()->SetTitle("m_{#mu#mu} (GeV/c^{2})");
+  hs->GetXaxis()->SetTitle("#it{m}_{#mu#mu} (GeV/c^{2})");
   hs->GetYaxis()->SetTitle(Form("Counts per %g GeV/c^{2}", hs->GetBinWidth(1)));
   hs->Draw("HIST EP");
   pad1_yield->ModifiedUpdate();
   model->SetLineWidth(2.0);
-  model->SetLineColor(kAzure+2);
+  model->SetLineColor(kBlue);
   model->Draw("same");
   pad1_yield->ModifiedUpdate();
   bkg_fitted->SetLineWidth(2.0);
-  bkg_fitted->SetLineColor(kAzure+2);
+  bkg_fitted->SetLineColor(kBlue);
   bkg_fitted->SetLineStyle(kDashed);
   bkg_fitted->Draw("same");
   pad1_yield->ModifiedUpdate();
@@ -1126,26 +1126,26 @@ vector<double> FlowAnalysis_Fitting::runFitting(TH1D *hs_input, TH1D *hs_v2_inpu
   hs_pull_yield->GetXaxis()->SetLabelSize(0.1);
   hs_pull_yield->GetXaxis()->SetLabelOffset();
   hs_pull_yield->GetXaxis()->SetTitleSize(0.1);
-  hs_pull_yield->GetXaxis()->SetTitle("m_{#mu#mu} (GeV/c^{2})");
+  hs_pull_yield->GetXaxis()->SetTitle("#it{m}_{#mu#mu} (GeV/c^{2})");
   hs_pull_yield->Draw("HIST P");
   TF1 *lyield1 = new TF1("lyield1", "[0]", FlowAnalysis_Fitting::massmin,
                          FlowAnalysis_Fitting::massmax);
   lyield1->SetParameter(0, 0.);
-  lyield1->SetLineColor(kAzure+2);
+  lyield1->SetLineColor(kBlue);
   lyield1->SetLineWidth(3);
   lyield1->SetLineStyle(1);
   lyield1->Draw("same");
   TF1 *lyield2 = new TF1("lyield2", "[0]", FlowAnalysis_Fitting::massmin,
                          FlowAnalysis_Fitting::massmax);
   lyield2->SetParameter(0, 1.);
-  lyield2->SetLineColor(kAzure+2);
+  lyield2->SetLineColor(kBlue);
   lyield2->SetLineWidth(3);
   lyield2->SetLineStyle(9);
   lyield2->Draw("same");
   TF1 *lyield3 = new TF1("lyield3", "[0]", FlowAnalysis_Fitting::massmin,
                          FlowAnalysis_Fitting::massmax);
   lyield3->SetParameter(0, -1.);
-  lyield3->SetLineColor(kAzure+2);
+  lyield3->SetLineColor(kBlue);
   lyield3->SetLineWidth(3);
   lyield3->SetLineStyle(9);
   lyield3->Draw("same");
@@ -1350,21 +1350,21 @@ vector<double> FlowAnalysis_Fitting::runFitting(TH1D *hs_input, TH1D *hs_v2_inpu
   pad1_v2->cd();
   hs_v2->SetMarkerStyle(20);
   hs_v2->SetMarkerSize(0.8);
-  hs_v2->SetTitle(Form("J/#psi #it{v}_{2}{%d}: %g - %g GeV/c, %g - %g %%",
+  hs_v2->SetTitle(Form("J/#psi #it{#nu}_{2}{%d}: %g - %g GeV/c, %g - %g %%",
                        FlowAnalysis_Fitting::norder,
                        FlowAnalysis_Fitting::ptmin, FlowAnalysis_Fitting::ptmax,
                        FlowAnalysis_Fitting::centmin,
                        FlowAnalysis_Fitting::centmax));
-  hs_v2->GetXaxis()->SetTitle("m_{#mu#mu} (GeV/c^{2})");
-  hs_v2->GetYaxis()->SetTitle("#it{v}^{#mu#mu}_{2}");
+  hs_v2->GetXaxis()->SetTitle("#it{m}_{#mu#mu} (GeV/c^{2})");
+  hs_v2->GetYaxis()->SetTitle("#it{#nu}^{#mu#mu}_{2}");
   hs_v2->Draw("HIST EP");
   pad1_v2->ModifiedUpdate();
   model_v2->SetLineWidth(2.0);
-  model_v2->SetLineColor(kAzure+2);
+  model_v2->SetLineColor(kBlue);
   model_v2->Draw("same");
   pad1_v2->ModifiedUpdate();
   v2bkg_fitted->SetLineWidth(2.0);
-  v2bkg_fitted->SetLineColor(kAzure+2);
+  v2bkg_fitted->SetLineColor(kBlue);
   v2bkg_fitted->SetLineStyle(kDashed);
   v2bkg_fitted->Draw("same");
   pad1_v2->ModifiedUpdate();
@@ -1411,26 +1411,26 @@ vector<double> FlowAnalysis_Fitting::runFitting(TH1D *hs_input, TH1D *hs_v2_inpu
   hs_pull_v2->GetXaxis()->SetLabelSize(0.1);
   hs_pull_v2->GetXaxis()->SetLabelOffset();
   hs_pull_v2->GetXaxis()->SetTitleSize(0.1);
-  hs_pull_v2->GetXaxis()->SetTitle("m_{#mu#mu} (GeV/c^{2})");
+  hs_pull_v2->GetXaxis()->SetTitle("#it{m}_{#mu#mu} (GeV/c^{2})");
   hs_pull_v2->Draw("HIST P");
   TF1 *lv21 = new TF1("lv21", "[0]", FlowAnalysis_Fitting::massmin,
                       FlowAnalysis_Fitting::massmax);
   lv21->SetParameter(0, 0.);
-  lv21->SetLineColor(kAzure+2);
+  lv21->SetLineColor(kBlue);
   lv21->SetLineWidth(3);
   lv21->SetLineStyle(1);
   lv21->Draw("same");
   TF1 *lv22 = new TF1("lv22", "[0]", FlowAnalysis_Fitting::massmin,
                       FlowAnalysis_Fitting::massmax);
   lv22->SetParameter(0, 1.);
-  lv22->SetLineColor(kAzure+2);
+  lv22->SetLineColor(kBlue);
   lv22->SetLineWidth(3);
   lv22->SetLineStyle(9);
   lv22->Draw("same");
   TF1 *lv23 = new TF1("lv23", "[0]", FlowAnalysis_Fitting::massmin,
                       FlowAnalysis_Fitting::massmax);
   lv23->SetParameter(0, -1.);
-  lv23->SetLineColor(kAzure+2);
+  lv23->SetLineColor(kBlue);
   lv23->SetLineWidth(3);
   lv23->SetLineStyle(9);
   lv23->Draw("same");
@@ -1832,8 +1832,8 @@ FlowAnalysis_Fitting::runFittingEM(TH1D *hs_mse_input, TH1D *hs_mme_input, TH1D 
     hs_se_res->SetTitle("");
     hs_se_res->SetMarkerStyle(4);
     hs_se_res->SetMarkerSize(0.6);
-    hs_se_res->SetMarkerColor(kAzure+2);
-    hs_se_res->GetXaxis()->SetTitle("m_{#mu#mu} (GeV/c^{2})");
+    hs_se_res->SetMarkerColor(kBlue);
+    hs_se_res->GetXaxis()->SetTitle("#it{m}_{#mu#mu} (GeV/c^{2})");
     hs_se_res->GetYaxis()->SetTitle(Form("Counts per %g GeV/c^{2}", hs_se->GetBinWidth(1)));
     hs_se_res->Draw("HIST EP");
     hs_se_res->GetYaxis()->SetRangeUser(0.1, 1.2 * hs_se->GetBinContent(hs_se->GetMaximumBin()));
@@ -1844,7 +1844,7 @@ FlowAnalysis_Fitting::runFittingEM(TH1D *hs_mse_input, TH1D *hs_mme_input, TH1D 
     hs_se->SetMarkerColor(kBlack);
     hs_se->SetLineColor(kBlack);
     hs_se->SetTitle("");
-    hs_se->GetXaxis()->SetTitle("m_{#mu#mu} (GeV/c^{2})");
+    hs_se->GetXaxis()->SetTitle("#it{m}_{#mu#mu} (GeV/c^{2})");
     hs_se->GetYaxis()->SetTitle(Form("Counts per %g GeV/c^{2}", hs_se->GetBinWidth(1)));
     hs_se->Draw("HIST EP same");
     pad1_yield->ModifiedUpdate();
@@ -1855,7 +1855,7 @@ FlowAnalysis_Fitting::runFittingEM(TH1D *hs_mse_input, TH1D *hs_mme_input, TH1D 
     hs_se->SetMarkerColor(kBlack);
     hs_se->SetLineColor(kBlack);
     hs_se->SetTitle("");
-    hs_se->GetXaxis()->SetTitle("m_{#mu#mu} (GeV/c^{2})");
+    hs_se->GetXaxis()->SetTitle("#it{m}_{#mu#mu} (GeV/c^{2})");
     hs_se->GetYaxis()->SetTitle(Form("Counts per %g GeV/c^{2}", hs_se->GetBinWidth(1)));
     hs_se->GetYaxis()->SetRangeUser(0.1, 1.2 * hs_se->GetBinContent(hs_se->GetMaximumBin()));
     hs_se->Draw("HIST EP");
@@ -1867,12 +1867,12 @@ FlowAnalysis_Fitting::runFittingEM(TH1D *hs_mse_input, TH1D *hs_mme_input, TH1D 
   hs_me->SetMarkerSize(0.6);
   hs_me->SetMarkerColor(kBlack);
   hs_me->SetLineColor(kBlack);
-  hs_me->GetXaxis()->SetTitle("m_{#mu#mu} (GeV/c^{2})");
+  hs_me->GetXaxis()->SetTitle("#it{m}_{#mu#mu} (GeV/c^{2})");
   hs_me->GetYaxis()->SetTitle(Form("Counts per %g GeV/c^{2}", hs_se->GetBinWidth(1)));
   hs_me->Draw("HIST EP same");
   pad1_yield->ModifiedUpdate();
   model->SetLineWidth(2.0);
-  model->SetLineColor(kAzure+2);
+  model->SetLineColor(kBlue);
   model->SetTitle("");
   model->Draw("same");
   pad1_yield->ModifiedUpdate();
@@ -2018,23 +2018,23 @@ FlowAnalysis_Fitting::runFittingEM(TH1D *hs_mse_input, TH1D *hs_mme_input, TH1D 
   hs_pull_yield->GetXaxis()->SetLabelSize(0.1);
   hs_pull_yield->GetXaxis()->SetLabelOffset();
   hs_pull_yield->GetXaxis()->SetTitleSize(0.1);
-  hs_pull_yield->GetXaxis()->SetTitle("m_{#mu#mu} (GeV/c^{2})");
+  hs_pull_yield->GetXaxis()->SetTitle("#it{m}_{#mu#mu} (GeV/c^{2})");
   hs_pull_yield->Draw("HIST P");
   TF1 *lyield1 = new TF1("lyield1", "[0]", FlowAnalysis_Fitting::massmin, FlowAnalysis_Fitting::massmax);
   lyield1->SetParameter(0, 0.);
-  lyield1->SetLineColor(kAzure+2);
+  lyield1->SetLineColor(kBlue);
   lyield1->SetLineWidth(2);
   lyield1->SetLineStyle(1);
   lyield1->Draw("same");
   TF1 *lyield2 = new TF1("lyield2", "[0]", FlowAnalysis_Fitting::massmin, FlowAnalysis_Fitting::massmax);
   lyield2->SetParameter(0, 1.);
-  lyield2->SetLineColor(kAzure+2);
+  lyield2->SetLineColor(kBlue);
   lyield2->SetLineWidth(2);
   lyield2->SetLineStyle(9);
   lyield2->Draw("same");
   TF1 *lyield3 = new TF1("lyield3", "[0]", FlowAnalysis_Fitting::massmin, FlowAnalysis_Fitting::massmax);
   lyield3->SetParameter(0, -1.);
-  lyield3->SetLineColor(kAzure+2);
+  lyield3->SetLineColor(kBlue);
   lyield3->SetLineWidth(2);
   lyield3->SetLineStyle(9);
   lyield3->Draw("same");
@@ -2216,7 +2216,7 @@ FlowAnalysis_Fitting::runFittingEM(TH1D *hs_mse_input, TH1D *hs_mme_input, TH1D 
     hs_meanPt->SetTitle("");
     hs_meanPt->SetMarkerStyle(20);
     hs_meanPt->SetMarkerSize(0.8);
-    hs_meanPt->GetXaxis()->SetTitle("m_{#mu#mu} (GeV/c^{2})");
+    hs_meanPt->GetXaxis()->SetTitle("#it{m}_{#mu#mu} (GeV/c^{2})");
     hs_meanPt->GetYaxis()->SetTitle("<#it{p}^{#mu#mu}_{T}> (GeV/c)");
     hs_meanPt->Draw("HIST EP");
     pad1_meanPt->ModifiedUpdate();
@@ -2226,7 +2226,7 @@ FlowAnalysis_Fitting::runFittingEM(TH1D *hs_mse_input, TH1D *hs_mme_input, TH1D 
     */
     hs_model_meanPt = new TGraph(model_meanPt);
     hs_model_meanPt->SetLineWidth(2.0);
-    hs_model_meanPt->SetLineColor(kAzure+2);
+    hs_model_meanPt->SetLineColor(kBlue);
     hs_model_meanPt->SetTitle("");
     hs_model_meanPt->Draw("C same");
     pad1_meanPt->ModifiedUpdate();
@@ -2292,26 +2292,26 @@ FlowAnalysis_Fitting::runFittingEM(TH1D *hs_mse_input, TH1D *hs_mme_input, TH1D 
     hs_pull_meanPt->GetXaxis()->SetLabelSize(0.1);
     hs_pull_meanPt->GetXaxis()->SetLabelOffset();
     hs_pull_meanPt->GetXaxis()->SetTitleSize(0.1);
-    hs_pull_meanPt->GetXaxis()->SetTitle("m_{#mu#mu} (GeV/c^{2})");
+    hs_pull_meanPt->GetXaxis()->SetTitle("#it{m}_{#mu#mu} (GeV/c^{2})");
     hs_pull_meanPt->Draw("HIST P");
     TF1 *lmeanPt1 = new TF1("lmeanPt1", "[0]", FlowAnalysis_Fitting::massmin,
                             FlowAnalysis_Fitting::massmax);
     lmeanPt1->SetParameter(0, 0.);
-    lmeanPt1->SetLineColor(kAzure+2);
+    lmeanPt1->SetLineColor(kBlue);
     lmeanPt1->SetLineWidth(2);
     lmeanPt1->SetLineStyle(1);
     lmeanPt1->Draw("same");
     TF1 *lmeanPt2 = new TF1("lmeanPt2", "[0]", FlowAnalysis_Fitting::massmin,
                             FlowAnalysis_Fitting::massmax);
     lmeanPt2->SetParameter(0, 1.);
-    lmeanPt2->SetLineColor(kAzure+2);
+    lmeanPt2->SetLineColor(kBlue);
     lmeanPt2->SetLineWidth(2);
     lmeanPt2->SetLineStyle(9);
     lmeanPt2->Draw("same");
     TF1 *lmeanPt3 = new TF1("lmeanPt3", "[0]", FlowAnalysis_Fitting::massmin,
                             FlowAnalysis_Fitting::massmax);
     lmeanPt3->SetParameter(0, -1.);
-    lmeanPt3->SetLineColor(kAzure+2);
+    lmeanPt3->SetLineColor(kBlue);
     lmeanPt3->SetLineWidth(2);
     lmeanPt3->SetLineStyle(9);
     lmeanPt3->Draw("same");
@@ -2486,8 +2486,8 @@ FlowAnalysis_Fitting::runFittingEM(TH1D *hs_mse_input, TH1D *hs_mme_input, TH1D 
   hs_v2se->SetMarkerColor(kBlack);
   hs_v2se->SetLineColor(kBlack);
   hs_v2se->SetTitle("");
-  hs_v2se->GetXaxis()->SetTitle("m_{#mu#mu} (GeV/c^{2})");
-  hs_v2se->GetYaxis()->SetTitle("#it{v}^{#mu#mu}_{2}{SP}");
+  hs_v2se->GetXaxis()->SetTitle("#it{m}_{#mu#mu} (GeV/c^{2})");
+  hs_v2se->GetYaxis()->SetTitle("#it{#nu}^{#mu#mu}_{2}{SP}");
   hs_v2se->GetYaxis()->SetRangeUser(-1.52, 1.52);
   hs_v2se->Draw("HIST EP");
   pad1_v2->ModifiedUpdate();
@@ -2503,14 +2503,14 @@ FlowAnalysis_Fitting::runFittingEM(TH1D *hs_mse_input, TH1D *hs_mme_input, TH1D 
   hs_v2bkg->SetTitle("");
   hs_v2bkg->SetMarkerStyle(4);
   hs_v2bkg->SetMarkerSize(0.8);
-  hs_v2bkg->SetMarkerColor(kAzure+2);
-  hs_v2bkg->GetXaxis()->SetTitle("m_{#mu#mu} (GeV/c^{2})");
-  hs_v2bkg->GetYaxis()->SetTitle("#it{v}^{#mu#mu}_{2}");
+  hs_v2bkg->SetMarkerColor(kBlue);
+  hs_v2bkg->GetXaxis()->SetTitle("#it{m}_{#mu#mu} (GeV/c^{2})");
+  hs_v2bkg->GetYaxis()->SetTitle("#it{#nu}^{#mu#mu}_{2}");
   hs_v2bkg->Draw("HIST EP same");
   pad1_v2->ModifiedUpdate();
   TH1D *hs_model_v2 = dynamic_cast<TH1D *>(FlowAnalysis_Fitting::GetHistFromTF(hs_v2se, model_v2, "ModelV2"));
   hs_model_v2->SetLineWidth(2.0);
-  hs_model_v2->SetLineColor(kAzure+2);
+  hs_model_v2->SetLineColor(kBlue);
   hs_model_v2->SetTitle("");
   hs_model_v2->Draw("HIST same");
   pad1_v2->ModifiedUpdate();
@@ -2568,23 +2568,23 @@ FlowAnalysis_Fitting::runFittingEM(TH1D *hs_mse_input, TH1D *hs_mme_input, TH1D 
   hs_pull_v2->GetXaxis()->SetLabelSize(0.1);
   hs_pull_v2->GetXaxis()->SetLabelOffset();
   hs_pull_v2->GetXaxis()->SetTitleSize(0.1);
-  hs_pull_v2->GetXaxis()->SetTitle("m_{#mu#mu} (GeV/c^{2})");
+  hs_pull_v2->GetXaxis()->SetTitle("#it{m}_{#mu#mu} (GeV/c^{2})");
   hs_pull_v2->Draw("HIST P");
   TF1 *lv21 = new TF1("lv21", "[0]", FlowAnalysis_Fitting::massmin, FlowAnalysis_Fitting::massmax);
   lv21->SetParameter(0, 0.);
-  lv21->SetLineColor(kAzure+2);
+  lv21->SetLineColor(kBlue);
   lv21->SetLineWidth(2);
   lv21->SetLineStyle(1);
   lv21->Draw("same");
   TF1 *lv22 = new TF1("lv22", "[0]", FlowAnalysis_Fitting::massmin, FlowAnalysis_Fitting::massmax);
   lv22->SetParameter(0, 1.);
-  lv22->SetLineColor(kAzure+2);
+  lv22->SetLineColor(kBlue);
   lv22->SetLineWidth(2);
   lv22->SetLineStyle(9);
   lv22->Draw("same");
   TF1 *lv23 = new TF1("lv23", "[0]", FlowAnalysis_Fitting::massmin, FlowAnalysis_Fitting::massmax);
   lv23->SetParameter(0, -1.);
-  lv23->SetLineColor(kAzure+2);
+  lv23->SetLineColor(kBlue);
   lv23->SetLineWidth(2);
   lv23->SetLineStyle(9);
   lv23->Draw("same");
@@ -2601,6 +2601,7 @@ FlowAnalysis_Fitting::runFittingEM(TH1D *hs_mse_input, TH1D *hs_mme_input, TH1D 
   gStyle->SetOptFit(1111);
   gStyle->SetOptTitle(0);
   gROOT->ForceStyle();
+  LoadStyle();
   TCanvas *canvasFitMassV2 = new TCanvas(
       Form(
           "Fitted_%s_Total_v%d%d_%g_%g_%g_%g_%g_%g_%s_%s_%s",
@@ -2651,7 +2652,7 @@ FlowAnalysis_Fitting::runFittingEM(TH1D *hs_mse_input, TH1D *hs_mme_input, TH1D 
     TH1D *hs_me_cp = dynamic_cast<TH1D *>(hs_me->Clone());
     TGraph *gr_model = new TGraph(model);
     gr_model->SetLineWidth(2.0);
-    gr_model->SetLineColor(kAzure+2);
+    gr_model->SetLineColor(kBlue);
     gr_model->SetTitle("");
     TGraph *gr_bkg_fitted = new TGraph(bkg_fitted);
     gr_bkg_fitted->SetLineWidth(2.0);
@@ -2732,21 +2733,53 @@ FlowAnalysis_Fitting::runFittingEM(TH1D *hs_mse_input, TH1D *hs_mme_input, TH1D 
     legend_meanPt_all->AddEntry(hs_model_meanPt_cp, "Fit");
     legend_meanPt_all->Draw("same");
   } else {
-    canvasFitMassV2->SetCanvasSize(600, 600);
+    canvasFitMassV2->SetCanvasSize(800, 1200);
     canvasFitMassV2->cd();
-    canvasFitMassV2->Divide(1, 2, 0, 0);
-    canvasFitMassV2->cd(1);
+
+    // Pads
+    TPad* pad1 = new TPad("pad1", "Mass", 0.08, 0.5, 0.95, 0.95);
+    pad1 -> SetBottomMargin(0);
+    pad1 -> SetTopMargin(0.07);
+    pad1 -> SetTicks(1, 1);
+
+
+    TPad* pad2 = new TPad("pad2", "flow", 0.08, 0.05, 0.95, 0.5);
+    pad2 -> SetTopMargin(0);
+    pad2 -> SetTicks(1, 1);
+
+
+    pad1->Draw();
+    pad2->Draw();
+
+    pad1->cd();
     TH1D *hs_se_res_cp = new TH1D();
     TH1D *hs_se_cp = new TH1D();
     if (FlowAnalysis_Fitting::model_string[FlowAnalysis_Fitting::mflag_bkg] == "EventMixing") {
       hs_se_res->Copy(*hs_se_res_cp);
       hs_se_cp = dynamic_cast<TH1D *>(hs_se->Clone());
       hs_se_res_cp->SetStats(0);
-      hs_se_res_cp->GetYaxis()->SetTitleSize(0.06);
+      hs_se_res_cp->GetXaxis()->SetTitleSize(0.05);
+      hs_se_res_cp->GetXaxis()->SetLabelSize(0.05);
+      hs_se_res_cp->GetYaxis()->SetTitleSize(0.05);
       hs_se_res_cp->GetYaxis()->SetLabelSize(0.05);
-      hs_se_res_cp->GetYaxis()->SetTitleOffset(0.8);
+      hs_se_res_cp->GetYaxis()->SetTitleOffset(1.5);
+      hs_se_res_cp->SetMarkerSize(1);
+      hs_se_res_cp->GetYaxis()->SetTitle("d#it{N} / d#it{m}_{#mu#mu} (GeV/#it{c}^{2})^{-1}");
+      hs_se_res_cp->GetYaxis()->SetMaxDigits(3);
+
+      if (FlowAnalysis_Fitting::ptmin == 0) {
+        std::cout << "Y range already fine" << std::endl;
+      } else if (FlowAnalysis_Fitting::ptmin == 2) {
+        hs_se_res_cp->GetYaxis()->SetRangeUser(0.2, 1.5*hs_se_cp->GetBinContent(hs_se_cp->FindBin(2.1)));
+      } else if (FlowAnalysis_Fitting::ptmin == 4) {
+        hs_se_res_cp->GetYaxis()->SetRangeUser(0.2, 3*hs_se_cp->GetBinContent(hs_se_cp->FindBin(2.1)));
+      } else {
+        hs_se_res_cp->GetYaxis()->SetRangeUser(0.2, 5*hs_se_cp->GetBinContent(hs_se_cp->FindBin(2.1)));
+      }
       hs_se_res_cp->Draw("HIST EP");
-      hs_se_cp->Draw("HIST EP same");
+
+      hs_se_cp->SetMarkerSize(1);
+      hs_se_cp->Draw("HIST EP SAME");
     } else {
       hs_se->Copy(*hs_se_cp);
       hs_se_cp->SetStats(0);
@@ -2755,25 +2788,32 @@ FlowAnalysis_Fitting::runFittingEM(TH1D *hs_mse_input, TH1D *hs_mme_input, TH1D 
       hs_se_cp->GetYaxis()->SetTitleOffset(0.8);
       hs_se_cp->Draw("HIST EP");
     }
+
     TH1D *hs_me_cp = dynamic_cast<TH1D *>(hs_me->Clone());
     TGraph *gr_model = new TGraph(model);
     gr_model->SetLineWidth(2.0);
-    gr_model->SetLineColor(kAzure+2);
+    gr_model->SetLineColor(kBlue);
     gr_model->SetTitle("");
+
     TGraph *gr_bkg_fitted = new TGraph(bkg_fitted);
     gr_bkg_fitted->SetLineWidth(2.0);
-    gr_bkg_fitted->SetLineColor(kAzure+2);
+    gr_bkg_fitted->SetLineColor(kBlue);
     gr_bkg_fitted->SetLineStyle(kDashed);
     gr_bkg_fitted->SetTitle("");
     TGraph *gr_sig_fitted = new TGraph(sig_fitted);
+
     gr_sig_fitted->SetLineWidth(2.0);
     gr_sig_fitted->SetLineColor(kRed+1);
     gr_sig_fitted->SetTitle("");
+
+    hs_me_cp->SetMarkerSize(1);
     hs_me_cp->Draw("HIST EP same");
+
     gr_model->Draw("C same");
-    gr_bkg_fitted->Draw("C same");
-    gr_sig_fitted->Draw("C same");
-    TLatex *text_info_yield_all = new TLatex();
+    //gr_bkg_fitted->Draw("C same");
+    //gr_sig_fitted->Draw("C same");
+
+    /*TLatex *text_info_yield_all = new TLatex();
     text_info_yield_all->SetTextSize(0.06);
     text_info_yield_all->SetTextFont(42);
     text_info_yield_all->DrawLatexNDC(.55, .9, "ALICE Preliminary, OO #sqrt{#it{s}_{NN}} = 5.36 TeV");
@@ -2782,8 +2822,25 @@ FlowAnalysis_Fitting::runFittingEM(TH1D *hs_mse_input, TH1D *hs_mme_input, TH1D 
     text_info_yield_all->SetTextFont(62);
     text_info_yield_all->DrawLatexNDC(.15, .9, Form("%g < #it{p}_{T} < %g GeV/c    %g-%g%%", FlowAnalysis_Fitting::ptmin, FlowAnalysis_Fitting::ptmax, FlowAnalysis_Fitting::centmin, FlowAnalysis_Fitting::centmax));
     text_info_yield_all->DrawLatexNDC(.65, .70, Form("%s = %d #pm %d", "N_{J/#psi}", int(sig_fitted->GetParameter(0) / hs_se->GetBinWidth(1)), int(sig_fitted->GetParError(0) / hs_se->GetBinWidth(1))));
-    text_info_yield_all->DrawLatexNDC(.65, .60, Form("%s = %.2f", "(S/B)_{3#sigma}", S_3sigma / B_3sigma));
-    TLegend *legend_yield_all = new TLegend(0.13, 0.05, 0.35, 0.45);
+    text_info_yield_all->DrawLatexNDC(.65, .60, Form("%s = %.2f", "(S/B)_{3#sigma}", S_3sigma / B_3sigma));*/
+
+    TLatex *latexTitle = new TLatex();
+    latexTitle->SetTextSize(0.06);
+    latexTitle->SetNDC();
+    latexTitle->SetTextFont(42);
+    latexTitle->DrawLatex(0.18, 0.85, Form("ALICE, OO, #sqrt{#it{s}_{NN}} = 5.36 TeV, %1.0f#minus%1.0f%%", FlowAnalysis_Fitting::centmin, FlowAnalysis_Fitting::centmax));
+    latexTitle->DrawLatex(0.18, 0.78, Form("J/#psi#rightarrow#mu^{+}#mu^{-}, 2.5 < y < 4, %1.0f < #it{p}_{T} < %1.0f GeV/#it{c}", FlowAnalysis_Fitting::ptmin, FlowAnalysis_Fitting::ptmax));
+
+
+
+    TLegend *legend_yield_all = new TLegend(0.60, 0.45, 0.80, 0.75);
+    legend_yield_all->SetBorderSize(0);
+    legend_yield_all->SetFillColor(10);
+    legend_yield_all->SetFillStyle(1);
+    legend_yield_all->SetLineStyle(0);
+    legend_yield_all->SetLineColor(0);
+    legend_yield_all->SetTextFont(42);
+    legend_yield_all->SetTextSize(0.06);
     legend_yield_all->SetBorderSize(0);
     legend_yield_all->SetFillStyle(0);
     legend_yield_all->AddEntry(hs_se_cp, "Data", "P");
@@ -2791,34 +2848,62 @@ FlowAnalysis_Fitting::runFittingEM(TH1D *hs_mse_input, TH1D *hs_mme_input, TH1D 
     if (FlowAnalysis_Fitting::model_string[FlowAnalysis_Fitting::mflag_bkg] == "EventMixing") {
       legend_yield_all->AddEntry(hs_se_res_cp, "Residual", "P");
     }
-    legend_yield_all->AddEntry(gr_model, "Total");
-    legend_yield_all->AddEntry(gr_sig_fitted, "Signal");
-    legend_yield_all->AddEntry(gr_bkg_fitted, "Background");
+    legend_yield_all->AddEntry(gr_model, "Fit" ,"L");
+    //legend_yield_all->AddEntry(gr_sig_fitted, "Signal", "L");
+    //legend_yield_all->AddEntry(gr_bkg_fitted, "Background", "L");
     legend_yield_all->Draw("same");
 
-    canvasFitMassV2->cd(2);
+    pad2->cd();
     TH1D *hs_v2se_cp = new TH1D();
     hs_v2se->Copy(*hs_v2se_cp);
     TH1D *hs_v2bkg_cp = dynamic_cast<TH1D *>(hs_v2bkg->Clone());
     TH1D *hs_model_v2_cp = dynamic_cast<TH1D *>(hs_model_v2->Clone());
+
+
     hs_v2se_cp->SetStats(0);
-    hs_v2se_cp->GetYaxis()->SetTitleSize(0.06);
+    if (FlowAnalysis_Fitting::ptmin == 0) {
+      hs_v2se_cp->GetYaxis()->SetRangeUser(-0.23, 0.23);
+    } else if (FlowAnalysis_Fitting::ptmin == 2) {
+      hs_v2se_cp->GetYaxis()->SetRangeUser(-0.23, 0.27);
+    } else if (FlowAnalysis_Fitting::ptmin == 4) {
+      hs_v2se_cp->GetYaxis()->SetRangeUser(-0.23, 0.42);
+    } else {
+      hs_v2se_cp->GetYaxis()->SetRangeUser(-0.52, 0.62);
+    }
+
+    hs_v2se_cp->GetXaxis()->SetTitle("");
+    hs_v2se_cp->GetXaxis()->SetTitleSize(0.05);
+    hs_v2se_cp->GetXaxis()->SetLabelSize(0.05);
+    hs_v2se_cp->GetYaxis()->SetTitleSize(0.05);
     hs_v2se_cp->GetYaxis()->SetLabelSize(0.05);
-    hs_v2se_cp->GetYaxis()->SetTitleOffset(0.8);
-    hs_v2se_cp->GetYaxis()->CenterTitle();
+    hs_v2se_cp->GetYaxis()->CenterTitle(true);
+    hs_v2se_cp->GetYaxis()->SetTitleOffset(1.5);
+    hs_v2se_cp->GetYaxis()->SetTitle("#it{#nu}_{2} {SP, |#Delta#eta| > 1.7}");
+
+    hs_v2se_cp->SetMarkerSize(1);
     hs_v2se_cp->Draw("HIST EP");
     lv2->DrawClone("same");
+
+    hs_v2bkg_cp->SetMarkerColor(kBlack);
+    hs_v2bkg_cp-> SetMarkerSize(1);
     hs_v2bkg_cp->Draw("HIST EP same");
+
     hs_model_v2_cp->Draw("HIST same");
-    TLegend *legend_v2_all = new TLegend(0.13, 0.45, 0.35, 0.7);
+
+    latexTitle -> DrawLatex(0.18, 0.87, Form("#it{#nu}_{2}^{Sig}(J/#psi) = %4.3f#kern[0.5]{#pm} %4.3f", model_v2->GetParameter(0), model_v2->GetParError(0)));
+
+    /*TLegend *legend_v2_all = new TLegend(0.13, 0.45, 0.35, 0.7);
     legend_v2_all->SetBorderSize(0);
     legend_v2_all->SetFillStyle(0);
     legend_v2_all->AddEntry(hs_v2se_cp, "Data", "P");
     legend_v2_all->AddEntry(hs_v2bkg_cp, "Event mixing", "P");
     legend_v2_all->AddEntry(hs_model_v2_cp, "Fit");
-    legend_v2_all->Draw("same");
+    legend_v2_all->Draw("same");*/
   }
   ls->Add(canvasFitMassV2);
+  if (saveCanvas) {
+    canvasFitMassV2->SaveAs(Form("figures/centrality_%1.0f_%1.0f/mass_v2_fit__pt_%1.0f_%1.0f.pdf", FlowAnalysis_Fitting::centmin, FlowAnalysis_Fitting::centmax, FlowAnalysis_Fitting::ptmin, FlowAnalysis_Fitting::ptmax));
+  }
 
   cout << endl;
   results.emplace_back(model_v2->GetParameter(0));
@@ -3033,16 +3118,16 @@ vector<double> FlowAnalysis_Fitting::runFittingMassOnly(TH1D *hs_input,
                     FlowAnalysis_Fitting::ptmin, FlowAnalysis_Fitting::ptmax,
                     FlowAnalysis_Fitting::centmin,
                     FlowAnalysis_Fitting::centmax));
-  hs->GetXaxis()->SetTitle("m_{#mu#mu} (GeV/c^{2})");
+  hs->GetXaxis()->SetTitle("#it{m}_{#mu#mu} (GeV/c^{2})");
   hs->GetYaxis()->SetTitle(Form("Counts per %g GeV/c^{2}", hs->GetBinWidth(1)));
   hs->Draw("HIST EP");
   pad1_yield->ModifiedUpdate();
   model->SetLineWidth(2.0);
-  model->SetLineColor(kAzure+2);
+  model->SetLineColor(kBlue);
   model->Draw("same");
   pad1_yield->ModifiedUpdate();
   bkg_fitted->SetLineWidth(2.0);
-  bkg_fitted->SetLineColor(kAzure+2);
+  bkg_fitted->SetLineColor(kBlue);
   bkg_fitted->SetLineStyle(kDashed);
   bkg_fitted->Draw("same");
   pad1_yield->ModifiedUpdate();
@@ -3142,26 +3227,26 @@ vector<double> FlowAnalysis_Fitting::runFittingMassOnly(TH1D *hs_input,
   hs_pull_yield->GetXaxis()->SetLabelSize(0.1);
   hs_pull_yield->GetXaxis()->SetLabelOffset();
   hs_pull_yield->GetXaxis()->SetTitleSize(0.1);
-  hs_pull_yield->GetXaxis()->SetTitle("m_{#mu#mu} (GeV/c^{2})");
+  hs_pull_yield->GetXaxis()->SetTitle("#it{m}_{#mu#mu} (GeV/c^{2})");
   hs_pull_yield->Draw("HIST P");
   TF1 *lyield1 = new TF1("lyield1", "[0]", FlowAnalysis_Fitting::massmin,
                          FlowAnalysis_Fitting::massmax);
   lyield1->SetParameter(0, 0.);
-  lyield1->SetLineColor(kAzure+2);
+  lyield1->SetLineColor(kBlue);
   lyield1->SetLineWidth(3);
   lyield1->SetLineStyle(1);
   lyield1->Draw("same");
   TF1 *lyield2 = new TF1("lyield2", "[0]", FlowAnalysis_Fitting::massmin,
                          FlowAnalysis_Fitting::massmax);
   lyield2->SetParameter(0, 1.);
-  lyield2->SetLineColor(kAzure+2);
+  lyield2->SetLineColor(kBlue);
   lyield2->SetLineWidth(3);
   lyield2->SetLineStyle(9);
   lyield2->Draw("same");
   TF1 *lyield3 = new TF1("lyield3", "[0]", FlowAnalysis_Fitting::massmin,
                          FlowAnalysis_Fitting::massmax);
   lyield3->SetParameter(0, -1.);
-  lyield3->SetLineColor(kAzure+2);
+  lyield3->SetLineColor(kBlue);
   lyield3->SetLineWidth(3);
   lyield3->SetLineStyle(9);
   lyield3->Draw("same");
@@ -3295,47 +3380,47 @@ void FlowAnalysis_Fitting::Print() {
 
 void LoadStyle(){
     int font = 42;
-    gStyle -> SetFrameBorderMode(0);
-    gStyle -> SetFrameFillColor(0);
-    gStyle -> SetCanvasBorderMode(0);
-    gStyle -> SetPadBorderMode(0);
-    gStyle -> SetPadColor(10);
-    gStyle -> SetCanvasColor(10);
-    gStyle -> SetTitleFillColor(10);
-    gStyle -> SetTitleBorderSize(1);
-    gStyle -> SetStatColor(10);
-    gStyle -> SetStatBorderSize(1);
-    gStyle -> SetLegendBorderSize(1);
-    gStyle -> SetDrawBorder(0);
-    gStyle -> SetTextFont(font);
-    gStyle -> SetStatFontSize(0.05);
-    gStyle -> SetStatX(0.97);
-    gStyle -> SetStatY(0.98);
-    gStyle -> SetStatH(0.03);
-    gStyle -> SetStatW(0.3);
-    gStyle -> SetTickLength(0.02,"y");
-    gStyle -> SetEndErrorSize(3);
-    gStyle -> SetLabelSize(0.05,"xyz");
-    gStyle -> SetLabelFont(font,"xyz");
-    gStyle -> SetLabelOffset(0.01,"xyz");
-    gStyle -> SetTitleFont(font,"xyz");
-    gStyle -> SetTitleOffset(0.9,"x");
-    gStyle -> SetTitleOffset(1.02,"y");
-    gStyle -> SetTitleSize(0.05,"xyz");
-    gStyle -> SetMarkerSize(1.3);
-    gStyle -> SetOptStat(0);
-    gStyle -> SetEndErrorSize(0);
-    gStyle -> SetCanvasPreferGL(kTRUE);
-    gStyle -> SetHatchesSpacing(0.5);
-    gStyle -> SetPadLeftMargin(0.15);
-    gStyle -> SetPadBottomMargin(0.15);
-    gStyle -> SetPadTopMargin(0.05);
-    gStyle -> SetPadRightMargin(0.05);
-    gStyle -> SetEndErrorSize(0.0);
-    gStyle -> SetTitleSize(0.05,"X");
-    gStyle -> SetTitleSize(0.045,"Y");
-    gStyle -> SetLabelSize(0.045,"X");
-    gStyle -> SetLabelSize(0.045,"Y");
-    gStyle -> SetTitleOffset(1.2,"X");
-    gStyle -> SetTitleOffset(1.35,"Y");
+    gStyle->SetFrameBorderMode(0);
+    gStyle->SetFrameFillColor(0);
+    gStyle->SetCanvasBorderMode(0);
+    gStyle->SetPadBorderMode(0);
+    gStyle->SetPadColor(10);
+    gStyle->SetCanvasColor(10);
+    gStyle->SetTitleFillColor(10);
+    gStyle->SetTitleBorderSize(1);
+    gStyle->SetStatColor(10);
+    gStyle->SetStatBorderSize(1);
+    gStyle->SetLegendBorderSize(1);
+    gStyle->SetDrawBorder(0);
+    gStyle->SetTextFont(font);
+    gStyle->SetStatFontSize(0.05);
+    gStyle->SetStatX(0.97);
+    gStyle->SetStatY(0.98);
+    gStyle->SetStatH(0.03);
+    gStyle->SetStatW(0.3);
+    gStyle->SetTickLength(0.02,"y");
+    gStyle->SetEndErrorSize(3);
+    gStyle->SetLabelSize(0.05,"xyz");
+    gStyle->SetLabelFont(font,"xyz");
+    gStyle->SetLabelOffset(0.01,"xyz");
+    gStyle->SetTitleFont(font,"xyz");
+    gStyle->SetTitleOffset(0.9,"x");
+    gStyle->SetTitleOffset(1.02,"y");
+    gStyle->SetTitleSize(0.05,"xyz");
+    gStyle->SetMarkerSize(1.3);
+    gStyle->SetOptStat(0);
+    gStyle->SetEndErrorSize(0);
+    gStyle->SetCanvasPreferGL(kTRUE);
+    gStyle->SetHatchesSpacing(0.5);
+    gStyle->SetPadLeftMargin(0.15);
+    gStyle->SetPadBottomMargin(0.15);
+    gStyle->SetPadTopMargin(0.05);
+    gStyle->SetPadRightMargin(0.05);
+    gStyle->SetEndErrorSize(0.0);
+    gStyle->SetTitleSize(0.05,"X");
+    gStyle->SetTitleSize(0.045,"Y");
+    gStyle->SetLabelSize(0.045,"X");
+    gStyle->SetLabelSize(0.045,"Y");
+    gStyle->SetTitleOffset(1.2,"X");
+    gStyle->SetTitleOffset(1.35,"Y");
 }

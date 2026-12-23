@@ -153,6 +153,54 @@ void compare_results() {
 
     canvasV2JpsiOOFwdCentr020-> SaveAs("comparison_0_20.pdf");
 
+
+
+
+
+    // Variant 2
+    double ptJpsiFwdCentr020Variant2[] = {1.28, 2.87, 4.82, 6.84};
+    double ptJpsiFwdWidthCentr020Variant2[] = {0, 0, 0, 0};
+    double ptJpsiFwdSystCentr020Variant2[] = {0.15, 0.15, 0.15, 0.15};
+    double v2JpsiOOFwdCentr020ValsVariant2[] = {0.00640904, 0.0377834, 0.0705272, 0.100391};
+    double v2JpsiOOFwdCentr020StatsVariant2[] = {0.0163163, 0.0176807, 0.0289054, 0.0461183};
+    double v2JpsiOOFwdCentr020SystsVariant2[] = {0.000964062, 0.00225209, 0.00360585, 0.00553521};
+
+    TGraphErrors *graStatV2JpsiVariant2 = new TGraphErrors(4, ptJpsiFwdCentr020Variant2, v2JpsiOOFwdCentr020ValsVariant2, ptJpsiFwdWidthCentr020Variant2, v2JpsiOOFwdCentr020StatsVariant2);
+    SetGraph(graStatV2JpsiVariant2, kRed+1, 1.5, 20, 1, false);
+
+    TGraphErrors *graSystV2JpsiVariant2 = new TGraphErrors(4, ptJpsiFwdCentr020Variant2, v2JpsiOOFwdCentr020ValsVariant2, ptJpsiFwdSystCentr020Variant2, v2JpsiOOFwdCentr020SystsVariant2);
+    SetGraph(graSystV2JpsiVariant2, kRed+1, 1.5, 20, 1, true);
+
+    double ptJpsiFwdCentr020Variant2LowPt[] = {0.50, 1.50};
+    double ptJpsiFwdWidthCentr020Variant2LowPt[] = {0, 0};
+    double ptJpsiFwdSystCentr020Variant2LowPt[] = {0.15, 0.15};
+    double v2JpsiOOFwdCentr020ValsVariant2LowPt[] = {-0.0350634, 0.0281357};
+    double v2JpsiOOFwdCentr020StatsVariant2LowPt[] = {0.027746, 0.0200033};
+    double v2JpsiOOFwdCentr020SystsVariant2LowPt[] = {0.00478308, 0.000955846};
+
+    TGraphErrors *graStatV2JpsiVariant2LowPt = new TGraphErrors(2, ptJpsiFwdCentr020Variant2LowPt, v2JpsiOOFwdCentr020ValsVariant2LowPt, ptJpsiFwdWidthCentr020Variant2LowPt, v2JpsiOOFwdCentr020StatsVariant2LowPt);
+    SetGraph(graStatV2JpsiVariant2LowPt, kOrange+7, 1.5, 20, 1, false);
+
+    TGraphErrors *graSystV2JpsiVariant2LowPt = new TGraphErrors(2, ptJpsiFwdCentr020Variant2LowPt, v2JpsiOOFwdCentr020ValsVariant2LowPt, ptJpsiFwdSystCentr020Variant2LowPt, v2JpsiOOFwdCentr020SystsVariant2LowPt);
+    SetGraph(graSystV2JpsiVariant2LowPt, kOrange+7, 1.5, 20, 1, true);
+
+
+    TCanvas *canvasV2JpsiFwdCentr020Variant2 = new TCanvas("canvasV2JpsiFwdCentr020Variant2", "", 800, 600);
+    histGridV2JpsiOO->Draw();
+    lineUnityVsPt->Draw("SAME");
+    graSystV2JpsiVariant2->Draw("E2P SAME");
+    graStatV2JpsiVariant2->Draw("P SAME");
+    graSystV2JpsiVariant2LowPt->Draw("E2P SAME");
+    graStatV2JpsiVariant2LowPt->Draw("P SAME");
+
+    TLatex *latexTitle = new TLatex();
+    latexTitle->SetTextSize(0.045);
+    latexTitle->SetNDC();
+    latexTitle->SetTextFont(42);
+    latexTitle->DrawLatex(0.20, 0.88, "ALICE, J/#psi #rightarrow #mu^{+}#mu^{-}");
+    latexTitle->DrawLatex(0.20, 0.83, "#sqrt{#it{s}_{NN}} = 5.36 TeV, 2.5 < #it{y} < 4");
+
+    canvasV2JpsiFwdCentr020Variant2-> SaveAs("comparison_0_20_variant2.pdf");
     return;
 
 

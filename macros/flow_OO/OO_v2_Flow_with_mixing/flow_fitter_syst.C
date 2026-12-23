@@ -58,22 +58,17 @@ void load_Library()
 }
 
 
-int nPtBins = 4;
-vector<double> Bin_pt_mass_bins[] = {{0, 2}, {2, 4}, {4, 6}, {6, 8}};
-double ptBins[] = {0, 2, 4, 6, 8};
+//int nPtBins = 4;
+//vector<double> Bin_pt_mass_bins[] = {{0, 2}, {2, 4}, {4, 6}, {6, 8}};
+//double ptBins[] = {0, 2, 4, 6, 8};
 
-/*int nPtBins = 3;
-vector<double> Bin_pt_mass_bins[] = {{2, 3}, {3, 4}, {4, 5}};
-double ptBins[] = {2, 3 ,4, 5};*/
-
-/*vector<double> Bin_pt_mass_bins[] = {{0, 1}, {1, 2}, {2, 4}, {4, 6}, {6, 8}};
-double ptBins[] = {0, 1, 2, 4, 6, 8};*/
-
-//vector<double> Bin_pt_mass_bins[] = {{0, 5}, {5, 8}};
-//double ptBins[] = {0, 5, 8};
+int nPtBins = 2;
+vector<double> Bin_pt_mass_bins[] = {{0, 1}, {1, 2}};
+double ptBins[] = {0, 1, 2};
 
 vector<double> Bin_PoolEM = {0.,  5.,  10., 20., 30., 40., 50., 60., 70., 80., 90.};
 //vector<double> Bin_PoolEM = {0., 10., 20., 30., 40., 50., 60., 70., 80., 90.};
+//vector<double> Bin_PoolEM = {0., 20., 40., 60., 90.};
 double cent_min = 0.;
 double cent_max = 20.;
 double chi2max_mass = 2.;
@@ -99,12 +94,12 @@ int nb_trials = int(size(sig_mass)) * int(size(bkg_mass)) * int(size(bkg_v2)) * 
 
 int iSigFunc, iBkgFunc, iRange, iBkgV2Func, iPt;
 int nTrials = 0;
-int rebin = 2;
 
-std::string FileName = "AnalysisResults_OO_merged_ME50.root"; // AnalysisResults_OO_merged.root, AnalysisResults_OO_merged_highME.root, AnalysisResults_OO_merged_highME_pt_cut.root, AnalysisResults_OO_merged_pt_cut.root, AnalysisResults_OO_merged_pt_cut_time.root
-std::string assocType = "std"; // std, time
+int rebin = 2;
 std::string muonCut = "muonQualityCutsMUONStandalone"; // muonQualityCutsMUONStandalone, muonLowPt210SigmaPDCA
+std::string assocType = "std"; // std, time
 std::string dimuonCut = "";
+std::string FileName = Form("/Users/lucamicheletti/cernbox/JPSI/Jpsi_flow/LHC25ae/event_mixing/%s/%s_assoc/AnalysisResults_variant2ME_mixingDepth50.root", muonCut.c_str(), assocType.c_str()); 
 string dirPath = Form("/Users/lucamicheletti/GITHUB/jpsi_flow_run3/macros/flow_OO/OO_v2_Flow_with_mixing/systematics/%s_assoc/%s/centrality_%1.0f_%1.0f/rebin_%d", assocType.c_str(), muonCut.c_str(), cent_min, cent_max, rebin);
 
 void SetLegend(TLegend *);
