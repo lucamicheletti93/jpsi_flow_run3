@@ -7,12 +7,13 @@ struct gResults {
     vector<double> value, stat, syst;
 };
 
-gResults DrawResults(string, string, double, double, const std::array<int, 2>&, double , double );
+gResults DrawResults(string, string, string, double, double, const std::array<int, 2>&, double , double );
 
 void combine_results() {
     LoadStyle();
     string assocType = "std";
     string muonCut = "muonQualityCutsMUONStandalone"; // muonQualityCutsMUONStandalone, muonLowPt210SigmaPDCA
+    string mixingType = "variant2ME_depth50"; // defaultME_depth_50, variant1ME_depth_50, variant2ME_depth_50, variant3ME_depth_50
     double minCentr = 0;
     double maxCentr = 20;
 
@@ -21,8 +22,10 @@ void combine_results() {
     double valPtBins[] = {0.5, 1.5, 1.28, 2.87, 4.82, 6.84, 2.5, 3.5, 4.5};
     double systPtBins[] = {0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125};*/
 
-    double minPtBins[] = {0, 2, 4, 6};
-    double maxPtBins[] = {2, 4, 6, 8};
+    //double minPtBins[] = {0, 2, 4, 6};
+    //double maxPtBins[] = {2, 4, 6, 8};
+    double minPtBins[] = {0, 1, 4, 6};
+    double maxPtBins[] = {1, 2, 6, 8};
     double valPtBins[] = {1.28, 2.87, 4.82, 6.84};
     double systPtBins[] = {0.125, 0.125, 0.125, 0.125};
 
@@ -31,7 +34,7 @@ void combine_results() {
     gResults results[nPtBins];
 
     for (int iPt = 0;iPt < nPtBins;iPt++) {
-        results[iPt] = DrawResults(muonCut, assocType, minCentr, maxCentr, rebins, minPtBins[iPt], maxPtBins[iPt]);
+        results[iPt] = DrawResults(muonCut, assocType, mixingType, minCentr, maxCentr, rebins, minPtBins[iPt], maxPtBins[iPt]);
     }
 
     std::vector <double> v2JpsiVals, v2JpsiStats, v2JpsiSysts;
@@ -82,10 +85,10 @@ void combine_results() {
     cout << endl;
 }
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-gResults DrawResults(string muonCut, string assocType, double minCentr, double maxCentr, const std::array<int, 2>& rebins, double minPtBin, double maxPtBin) {
+gResults DrawResults(string muonCut, string assocType, string mixingType, double minCentr, double maxCentr, const std::array<int, 2>& rebins, double minPtBin, double maxPtBin) {
     std::vector <double> jpsiV2s, errJpsiV2s;
     std::vector <string> trialNames;
-    string dirPath = Form("systematics/%s_assoc/%s/centrality_%1.0f_%1.0f", assocType.c_str(), muonCut.c_str(), minCentr, maxCentr);
+    string dirPath = Form("systematics/%s_assoc/%s/%s/centrality_%1.0f_%1.0f", assocType.c_str(), muonCut.c_str(), mixingType.c_str(), minCentr, maxCentr);
     for (int iRebin = 0;iRebin < size(rebins);iRebin++) {
         TFile *fIn = TFile::Open(Form("%s/rebin_%d/fitResults_Pt_%2.1f_%2.1f.root", dirPath.c_str(), rebins[iRebin], minPtBin, maxPtBin));
         TH1D *hSyst = (TH1D*) fIn->Get("histSyst");
@@ -150,13 +153,16 @@ gResults DrawResults(string muonCut, string assocType, double minCentr, double m
     hCombSyst->SetLineColor(kBlack);
     hCombSyst->SetLabelSize(0.02);
 
+    TH1D *hDistribResults = new TH1D("hDistribResults", "", 100, meanJpsiV2 - 3*meanStatErrJpsiV2, meanJpsiV2 + 3*meanStatErrJpsiV2);
+
     for (int iTrial = 0;iTrial < jpsiV2s.size();iTrial++) {
         hCombSyst->SetBinContent(iTrial+1, jpsiV2s[iTrial]);
         hCombSyst->SetBinError(iTrial+1, errJpsiV2s[iTrial]);
         hCombSyst->GetXaxis()->SetBinLabel(iTrial+1, trialNames[iTrial].c_str());
+        hDistribResults->Fill(jpsiV2s[iTrial]);
     }
 
-    TCanvas *canvasSyst = new TCanvas("canvasSyst", "", 1000, 900);
+    TCanvas *canvasSyst = new TCanvas("canvasSyst", "", 1000, 1800);
     canvasSyst->SetTopMargin(0.05);
     canvasSyst->SetBottomMargin(0.5);
     hCombSyst->SetStats(0);
@@ -184,7 +190,11 @@ gResults DrawResults(string muonCut, string assocType, double minCentr, double m
     TText *text1 = display1->AddText(Form(" v_{2}^{J/#psi} [%1.0f < #it{p}_{T} < %1.0f GeV/#it{c}] = %5.4f #pm %5.4f #pm %5.4f", minPtBin, maxPtBin, meanJpsiV2, meanStatErrJpsiV2, meanSystErrJpsiV2));
     display1->Draw("same");
 
+    TCanvas *canvasDistribResults = new TCanvas("canvasDistribResults", "", 800, 600);
+    hDistribResults->Draw("HIST");
+
     canvasSyst->SaveAs(Form("%s/jpsi_vs_pt_%1.0f_%1.0f.pdf", dirPath.c_str(), minPtBin, maxPtBin));
+    canvasDistribResults->SaveAs(Form("%s/jpsi_distrib_results_vs_pt_%1.0f_%1.0f.pdf", dirPath.c_str(), minPtBin, maxPtBin));
 
     gResults results;
     results.value.push_back(meanJpsiV2);
