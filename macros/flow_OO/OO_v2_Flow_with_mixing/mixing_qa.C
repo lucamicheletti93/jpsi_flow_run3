@@ -48,6 +48,24 @@ void mixing_qa() {
         hV2MEPP->SetMarkerStyle(20); hV2MEPP->SetMarkerColor(kAzure+4); hV2MEPP->SetLineColor(kAzure+4);
         hV2MEMM->SetMarkerStyle(20); hV2MEMM->SetMarkerColor(kAzure+4); hV2MEMM->SetLineColor(kAzure+4);
 
+        TLegend *legendMassV2PM = new TLegend(0.60,0.75,0.80,0.88);
+        SetLegend(legendMassV2PM);
+        legendMassV2PM->AddEntry(hMassSEPM,"Same Event [PM]","P");
+        legendMassV2PM->AddEntry(hMassMEPM,"Mixed Event [PM]","P");
+        legendMassV2PM->Draw();
+
+        TLegend *legendMassV2PP = new TLegend(0.60,0.75,0.80,0.88);
+        SetLegend(legendMassV2PP);
+        legendMassV2PP->AddEntry(hMassSEPP,"Same Event [PP]","P");
+        legendMassV2PP->AddEntry(hMassMEPP,"Mixed Event [PP]","P");
+        legendMassV2PP->Draw();
+
+        TLegend *legendMassV2MM = new TLegend(0.60,0.75,0.80,0.88);
+        SetLegend(legendMassV2MM);
+        legendMassV2MM->AddEntry(hMassSEMM,"Same Event [MM]","P");
+        legendMassV2MM->AddEntry(hMassMEMM,"Mixed Event [MM]","P");
+        legendMassV2MM->Draw();
+
 
         TH2D *hGridV2 = new TH2D("hGridV2", ";#it{m} (GeV/#it{c}^{2});#it{#nu}_{2}", 100, 2.5, 4.5, 100, -0.5, 0.5);
         TCanvas *canvasMassV2 = new TCanvas("canvasMassV2", "", 1800, 1200);
@@ -60,6 +78,7 @@ void mixing_qa() {
         hMassSEPM->GetYaxis()->SetTitle("d#it{N}/d#it{m} (GeV/#it{c}^{2})^{-1}");
         hMassSEPM->Draw("EP");
         hMassMEPM->Draw("EP SAME");
+        legendMassV2PM->Draw();
 
         canvasMassV2->cd(2);
         hMassSEPP->SetTitle("");
@@ -68,6 +87,7 @@ void mixing_qa() {
         hMassSEPP->GetYaxis()->SetTitle("d#it{N}/d#it{m} (GeV/#it{c}^{2})^{-1}");
         hMassSEPP->Draw("EP");
         hMassMEPP->Draw("EP SAME");
+        legendMassV2PP->Draw();
 
         canvasMassV2->cd(3);
         hMassSEMM->SetTitle("");
@@ -76,6 +96,7 @@ void mixing_qa() {
         hMassSEMM->GetYaxis()->SetTitle("d#it{N}/d#it{m} (GeV/#it{c}^{2})^{-1}");
         hMassSEMM->Draw("EP");
         hMassMEMM->Draw("EP SAME");
+        legendMassV2MM->Draw();
 
         canvasMassV2->cd(4);
         hGridV2->Draw();
